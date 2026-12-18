@@ -1,5 +1,9 @@
 # Changes
 
+## After v7
+
+- Added a [standalone experiment](experiments/pi-recovery/pi_recovery.md) on recovering a Chudnovsky calculation from trusted decimal digits of π. It includes the rounding proof, a certified input generator, C++ benchmarks, and checks of the exported state before and after extension. The archived paper and its verification suite are unchanged.
+
 ## v7 (18 December 2026)
 
 - **Release.** Draft-preprint marks removed from the paper, companion note, README and citation file; DOI added.

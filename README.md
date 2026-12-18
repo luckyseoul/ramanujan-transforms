@@ -68,6 +68,12 @@ Theorem 7 also locates the two transition curves for small weights in the quadra
 
 ![The 25 formulas compared with the bounds](figures/formulas.png)
 
+## Separate experiment after v7
+
+**Can a decimal prefix of π be used to resume a calculation?** The [recovery proof and benchmark](experiments/pi-recovery/pi_recovery.md) show how to reconstruct the two exact Chudnovsky ratios needed to append more terms. This experiment is separate from the archived v7 preprint.
+
+Starting with one million trusted decimal places, the [C++ prototype](experiments/pi-recovery/pi_recover.cpp) summed 13,108 of the original 70,516 terms and recovered both ratios exactly. Extending to 1.1 million places took 317 ms including recovery, versus 397 ms for a fresh calculation in one local benchmark. The [input generator](experiments/pi-recovery/pi_comparison.cpp) uses an independent Ramanujan iteration. The 314-trillion-place calculation in the note estimates term counts and storage only.
+
 ## Reproduce the checks
 
 Run from the repository root with Python 3. The full verifier includes the extension and compares the regenerated table with [series.csv](series.csv).
