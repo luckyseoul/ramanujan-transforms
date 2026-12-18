@@ -1,86 +1,109 @@
 # Sharp truncation error bounds for quadratic and cubic transforms of Ramanujan-type series
 
-Unpublished draft preprint, 18 December 2026 · Nicholas Perry ([ORCID 0009-0006-4412-4445](https://orcid.org/0009-0006-4412-4445)), independent researcher, Council Bluffs, Iowa · [PDF](ramanujan-transforms.pdf) · [LaTeX source](ramanujan-transforms.tex)
+Nicholas Perry ([ORCID 0009-0006-4412-4445](https://orcid.org/0009-0006-4412-4445)) · Independent researcher, Council Bluffs, Iowa · 18 December 2026
 
-**Unpublished draft preprint. Not peer reviewed and not yet posted to any archive.**
+**Version 7 · Unpublished draft preprint** · [Paper](ramanujan-transforms.pdf) · [LaTeX source](ramanujan-transforms.tex) · [Formula table](series.csv) · [Changes](CHANGES.md)
+
+The draft has not been peer reviewed or posted to an archive.
+
+**Row 30 now falls under Theorem 1.** The positive region extends through $z=1/2$, the largest positive argument in the table. All eleven positive formulas satisfy the same theorem. Section 4.7 proves the extra step needed for starts beyond $x=1/9$. Section 8 retains the sharper bounds for the smaller region.
+
+## How much does one transformation buy?
+
+Compare the absolute error in the reciprocal of a partial sum using $mN$ original terms with the error using $N$ terms after a transformation of degree $m$. The gain $G_{k,N}$ is the $N$th root of the ratio of these errors at levels $k$ and $k+1$. A gain of 100 means the error shrinks by a factor of $100^N$. The comparison uses exact arithmetic. Running time also depends on the cost of the transformation.
+
+For Ramanujan's series with weight $1103+26390n$, a quadratic transformation followed by $N$ terms beats $2N$ original terms by a factor of at least $104.999999457^N$. The factor $105^N$ already fails at $N=1$. Six transformations and two terms give an absolute error between $2.31649$ and $2.31650$ times $10^{-1323}$ in the approximation to π.
+
+![Accuracy of the 1103 series after successive transformations](figures/pi_digits.png)
+
+## Sharp bounds for positive series
+
+Write $z=4x(1-x)$ with $0<x<1/2$, and let $w=a/b$. Theorem 1 applies to $0<x\le X_*=(2-\sqrt{2})/4$ and $w\le W(x)=1/3-x/2$. The lower weight bound is $w\ge x$ for signatures 2 and 4 and $w\ge 0$ for signature 3. The upper cutoff on $x$ is equivalent to $z\le 1/2$. We make no claim that this cutoff is maximal.
+
+For every admissible start the gain increases strictly in both the transformation count and the number of retained terms. The minimum occurs at $k=0$, $N=1$. The table gives approximate minima for two regions and the exact supremum, which is never attained. Theorem 2 and §8 enclose each minimum in an interval of width $10^{-15}$.
+
+| Signature | Degree | Minimum through $x=1/9$ | Minimum through $z=1/2$ | Supremum |
+|---|---|---:|---:|---:|
+| 2 | Quadratic | 23.6566164931 | 23.1621944579 | 64 |
+| 3 | Cubic | 1976.3076047723 | 1785.5023671035 | 11,664 |
+| 4 | Quadratic | 88.4723859486 | 85.1242203098 | 256 |
+
+![First gain relative to the minimum for each signature](figures/gain_map.png)
+
+### Why all three minima coincide in location
+
+Theorem 2 finds a unique minimizing weight $\omega_r(x)$ for each signature before applying the upper bound. These weights increase with $x$ and satisfy
+
+$$
+3x<\omega_3(x)<5x<\omega_4(x)<\sqrt{5x(1+x)}<\omega_2(x).
+$$
+
+For a cutoff $X$, the minimizing pair is $(X,\min\{\omega_r(X),W(X)\})$. The three curves meet the cap at about 0.01542, 0.02305 and 0.07732 for signatures 2, 4 and 3 respectively. From the last crossing onward, the cap forces all three minima to the same corner. The corner moves from $(1/9,5/18)$ at the original cutoff to $((2-\sqrt{2})/4,(2+3\sqrt{2})/24)$ at the new cutoff.
+
+![The three minimizing weights and the common cap](figures/fig1_weights.png)
+
+![Gain per retained term at the common worst starting point](figures/gain_per_term.png)
+
+### What row 30 changes
+
+Row 30 has $z=1/2$ and $w=1/(6\sqrt{2})$. It reaches the new argument cutoff, but its weight lies below the cap. Its first gain of **1829.1036698218** lies between the two cubic minima. It is the only comparison for this row below the old minimum. The neighboring gains are $G_{0,2}\approx 2997.75$ and $G_{1,1}\approx 2799.95$, and all later comparisons increase in each index.
+
+The [two-page note](notes/row30_extension.pdf) ([source](notes/row30_extension.tex)) records the derivation against v6. The current proof is in §§3–4 of the [paper](ramanujan-transforms.pdf).
+
+### Classification of all 25 formulas
+
+For rows 12–36 in Milla and Chen's Table 1, the gain increases with $N$ at every level. For fixed $N$, Corollary 10 gives three patterns as the transformation count increases.
+
+| Rows | Series | Behavior |
+|---|---|---|
+| 18–23, 30–32, 35–36 | 11 positive | Strict increase |
+| 12–17, 33–34 | 8 alternating quadratic | One drop, then strict increase |
+| 24–29 | 6 alternating cubic | Strict decrease, with overall infimum 2800 at the one-term limit |
+
+Theorem 7 also locates the two transition curves for small weights in the quadratic cases. Theorem 9 treats the alternating cases.
+
+![The 25 formulas compared with the bounds](figures/formulas.png)
+
+## Reproduce the checks
+
+Run from the repository root with Python 3. The full verifier includes the extension and compares the regenerated table with [series.csv](series.csv).
+
+```sh
+python3 -m pip install -r requirements.txt
+python3 verify.py
+python3 verify.py | diff -u checks.txt -
+```
+
+Run `python3 row30_check.py` for the extension alone. It checks the rational inequalities in §4.7, certifies the new minima and row 30 comparisons by interval arithmetic, and tests all eleven positive rows against (5). The proof for arbitrary indices is in the paper.
+
+The independent checks run from [scripts](scripts). The exact polynomial calculation takes several minutes.
+
+```sh
+cd scripts
+python3 d1_numeric.py
+python3 d2_certificate.py
+python3 d3_region.py
+```
+
+| Files | Purpose |
+|---|---|
+| [verify.py](verify.py), [checks.txt](checks.txt) | Run the supplement and compare with the recorded output |
+| [extremum.py](extremum.py), [cutoffs.py](cutoffs.py), [row30_check.py](row30_check.py) | Polynomial signs, crossings, enlarged region and endpoint estimates |
+| [lemma_checks.py](lemma_checks.py), [boundary.py](boundary.py) | Lemmas 4–5 and the small-weight expansions |
+| [intervals.py](intervals.py), [numerical.py](numerical.py) | Directed bounds, table regeneration and 375 numerical comparisons |
+| [scripts/d1_numeric.py](scripts/d1_numeric.py) | Independent high-precision checks of weights, crossings and minima |
+| [scripts/d2_certificate.py](scripts/d2_certificate.py) | Independent rational verification of 71 signs and 18 maximum degrees |
+| [scripts/d3_region.py](scripts/d3_region.py) | Grid comparisons at six cutoffs and numerical checks on the normalized tail |
+| [scripts/out](scripts/out) | Recorded review output |
+| [figures](figures) | Figures and generation scripts. Regenerating the figures also requires Matplotlib. |
+| [SHA256SUMS](SHA256SUMS) | Run `sha256sum -c SHA256SUMS` from the repository root to check file integrity |
+
+The `scripts/c*.py` checks, `ramanujan-transforms-v3.tex`, `weights.pdf`, `plot.py`, `compare.py` and [reviewer-notes.md](reviewer-notes.md) preserve earlier work. Their equation numbers and cutoff values refer to the corresponding earlier drafts. The current paper and `d*.py` checks use the extended region.
 
 ## Credit
 
-The series go back to Srinivasa Ramanujan (*Modular equations and approximations to π*, 1914). The quadratic and cubic transformations used here are those of Ramanujan's theories of elliptic functions to alternative bases, proved by Bruce Berndt, S. Bhargava and Frank Garvan (Trans. AMS, 1995); the cubic one is the counterpart of Jacobi's identity found by Jonathan and Peter Borwein (Trans. AMS, 1991). Jesús Guillera showed how iterations of this kind come from weighted hypergeometric identities (Integral Transforms Spec. Funct., 2016). Remainders of Ramanujan-type series were studied by Xue-Feng Han and Chao-Ping Chen (Expo. Math., 2022), by Lorenz Milla (Ramanujan J., 2022) and by Lorenz Milla and Chao-Ping Chen (J. Math. Anal. Appl., 2025), whose Table 1 supplies the twenty-five formulas of §7; the rational series of signature four are also in Heng Huat Chan and Shaun Cooper (Math. Proc. Cambridge Philos. Soc., 2012). This note merely completes the last elements of their work: it compares the error before and after one transformation when the number of terms is divided by the degree of the transformation, and finds the exact worst case for each of the three transformations.
+The series go back to Srinivasa Ramanujan (*Modular equations and approximations to π*, 1914). The quadratic and cubic transformations used here are those of Ramanujan's theories of elliptic functions to alternative bases, proved by Bruce Berndt, S. Bhargava and Frank Garvan (Trans. AMS, 1995). The cubic one is the counterpart of Jacobi's identity found by Jonathan and Peter Borwein (Trans. AMS, 1991). Jesús Guillera showed how iterations of this kind come from weighted hypergeometric identities (Integral Transforms Spec. Funct., 2016). Remainders of Ramanujan-type series were studied by Xue-Feng Han and Chao-Ping Chen (Expo. Math., 2022), by Lorenz Milla (Ramanujan J., 2022) and by Lorenz Milla and Chao-Ping Chen (J. Math. Anal. Appl., 2025), whose Table 1 supplies the twenty-five formulas of §7. The rational series of signature four are also in Heng Huat Chan and Shaun Cooper (Math. Proc. Cambridge Philos. Soc., 2012).
 
-## Key findings
+## Citation and license
 
-1. **One transformation beats twice the terms by a factor of almost 105 per kept term.** For Ramanujan's 1103 + 26390n series, one quadratic transformation followed by N terms is more accurate than 2N terms of the original series by a factor of at least 104.999999457^N. So 100^N is a valid factor for every N, while 105^N already fails at N = 1. Repeating the transformation compounds this: six transformations and two terms give π to 1,323 digits.
-
-   ![Correct digits of pi from the 1103 series after k transformations](figures/pi_digits.png)
-
-2. **A floor that holds for every admissible start.** Over all starting values 0 < x ≤ 1/9 with weight a/b up to 1/3 − x/2 (and at least x in the two quadratic signatures), the first gain is never below **23.66** (signature 2), **88.47** (signature 4) or **1976.3** (signature 3). All three floors are reached at the same corner, x = 1/9 and a/b = 5/18, and everywhere else in the region the gain is higher.
-
-   ![First gain over the admissible region, relative to the worst case](figures/gain_map.png)
-
-3. **Why the same corner wins.** For each x there is one best weight in each signature, and the three are strictly ordered: 3x < ω₃ < 5x < ω₄ < √(5x(1+x)) < ω₂. They hit the weight limit at τ₂ ≈ 0.0154, τ₄ ≈ 0.0230 and τ₃ ≈ 0.0773, so once x may go past 0.0773 all three minima sit on the limit at the largest x. The proof rests on 71 exact polynomial sign checks.
-
-   ![Minimizing weights against the cutoff](figures/fig1_weights.png)
-
-4. **The gain only grows.** On an explicit region of starting values the gain per kept term increases with both the number of transformations and the number of terms kept. It approaches 64, 256 and 11,664 and never reaches them.
-
-   ![Gain per kept term at the worst starting values](figures/gain_per_term.png)
-
-5. **Twenty-five known formulas fit the picture.** Rows 12–36 of Milla and Chen's Table 1 follow one of three patterns: the gain increases with every transformation, drops once and then increases (the alternating quadratic series), or decreases to 2800 without reaching it (the alternating cubic series). Row 30 (z = 1/2) lies outside the region of the floor above and is handled separately.
-
-   ![The 25 formulas against the bounds](figures/formulas.png)
-
-6. **Checked twice.** The author's `verify.py` reproduces its recorded output exactly, and separate review scripts in `scripts/` rebuild every constant, enclosure and all 71 sign checks independently.
-
-## The idea in plain words
-
-Many formulas for 1/π are sums whose terms shrink geometrically. A classical identity rewrites such a sum with a much smaller argument, so each term then carries two times (quadratic) or three times (cubic) as many correct digits. A fair question: if you transform once and keep only **half (or a third) as many terms**, how much smaller is the error?
-
-The answer is a number per kept term, called the gain. Transforming more often, or keeping more terms, always makes it larger. It rises toward 64, 11,664 and 256 for the three transformations and never reaches them. The smallest gain over all admissible starting values is about 23.66, 1976.3 and 88.47, and in all three cases the worst starting point is the same pair x = 1/9, a/b = 5/18.
-
-## What was found
-
-- **Monotone gains (Theorem 1).** On an explicit invariant region of starting values, the gain per kept term strictly increases with both the number of transformations and the number of terms kept, for signatures 2, 3 and 4. Its supremum is 64, 11,664 and 256.
-- **One common worst case, and why (Theorem 2).** For each x the first gain has a unique best weight ω_r(x), these weights increase with x, and 3x < ω₃ < 5x < ω₄ < √(5x(1+x)) < ω₂. If x is capped at X, the minimizer is (X, min{ω_r(X), W(X)}). Each ω_r meets W once, at τ₂ ≈ 0.0154, τ₄ ≈ 0.0230 and τ₃ ≈ 0.0773, so the three minimizers coincide exactly when X ≥ τ₃. At X = 1/9 the common pair is x = 1/9, a/b = 5/18, with the original series cut to one term. The minimum values lie in 23.656616493089645–646, 1976.307604772334477–478 and 88.472385948642275–276. The proof reduces to 71 exact polynomial sign checks (§4).
-- **Where the first two gains swap (Theorem 7).** For small x the two quadratic cases have their own transition curves, a/b = x(53/128 − 3209x/131072 + …) and a/b = x(15/64 − 915x/32768 + …). In the cubic case the second gain always wins, even with zero constant term.
-- **Alternating series (Theorem 9).** In the quadratic cases the gain drops once and then increases; in the cubic case it decreases with every transformation to an infimum of 2800 that is never attained.
-- **Twenty-five known formulas (Corollary 10).** Rows 12–36 of Milla and Chen's Table 1 all fall under these results; the table in §7 says which pattern each row follows.
-- **Concrete enclosures (§8).** For Ramanujan's 1103 + 26390n series the first gain lies between 104.999999457193579 and 104.999999457193580, so 100ᴺ is always a valid improvement factor and 105ᴺ is not. Six transformations and two terms give π with error 2.31649 × 10⁻¹³²³; seven transformations and one term give 2.20618 × 10⁻¹³²⁵. These are accuracy figures in exact arithmetic, not timings.
-
-## Review notes
-
-Every numbered statement was checked independently with high-precision scripts (below): the setup and Lemmas 3–4, Theorem 1 and Lemma 5 on a grid in all three signatures; for Theorem 2, formula (20), the weights ω_r, the ordering (7), the cutoffs τ_r and every enclosure of §4.6, a grid search for (8) at five cutoffs, and all 71 sign certificates of §4.5 rebuilt in exact rational arithmetic (every row's degree matches the note's table); the three constants of Theorem 2, the boundary expansions of Theorem 7, Lemma 8 and Theorem 9, all twenty-five formulas (each sums to 1/π and follows the stated pattern), and the §8 enclosures. No mathematical errors were found. The author's own computational supplement (`verify.py` and the modules it calls, `series.csv`, `requirements.txt`, the expected output `checks.txt`) sits at the top level of this repository; `scripts/` holds the independent review checks. See [CHANGES.md](CHANGES.md) for what changed from the earlier staged version and what is still open.
-
-## Files
-
-| Path | Contents |
-|---|---|
-| `ramanujan-transforms.pdf` / `.tex` | the note |
-| `verify.py`, `lemma_checks.py`, `extremum.py`, `cutoffs.py`, `boundary.py`, `intervals.py`, `numerical.py` | the author's computational supplement; `python3 verify.py` runs all of it (see `reviewer-notes.md`) |
-| `series.csv`, `checks.txt`, `requirements.txt` | the regenerated table of §7, the expected output, pinned versions |
-| `ramanujan-transforms-v3.tex`, `weights.pdf`, `plot.py`, `compare.py`, `reviewer-notes.md` | the author's own source, figure and notes |
-| `figures/` | Figure 1 of the note (`fig1_weights.png`, `make_weights_figure.py`); the gain plot (`gain_per_term.png`, `make_figures.py`); `gain_map.png`, `formulas.png` and `pi_digits.png` (`make_more_figures.py`, which also asserts the floor and the table bounds it draws); page-1 preview |
-| `scripts/d1_numeric.py` | Theorem 2: formula (20) against the series, ω_r as the root of (22), (7), monotonicity, τ_r and all §4.6 enclosures |
-| `scripts/d2_certificate.py` | the 71 exact sign certificates of §4.5, row by row with degrees |
-| `scripts/d3_region.py` | (8) by grid search at five cutoffs, and the bound 1 < H < 1/l² used in §4.4 |
-| `scripts/c*.py` | checks written for the previous version; their equation numbers are the old ones (add 2 for (7)–(17), and old (19) is now (23)); the 27-sign certificate in `c3_theorem2.py` belongs to the old proof of Theorem 2 |
-| `scripts/common5.py` | the three series, one transformation step, partial sums, errors and gains |
-| `scripts/c1_basics.py` | A₁, h₁/h₀, Lemma 3, Lemma 4, preservation of S, (9)–(12) |
-| `scripts/c2_region.py` | Theorem 1 and Lemma 5 on a grid: invariance, (7), (13)–(17), monotonicity |
-| `scripts/c3_theorem2.py` | the three minima, a dense grid search, and the 27 exact sign certificates of §4 |
-| `scripts/c3b_identity.py` | the identity (18) and the bounds on H |
-| `scripts/c4_thm7.py` | Theorem 7: γ_r, the u/v coefficient table, D₀ and both curves |
-| `scripts/c5_table.py` | the twenty-five formulas of §7 and the patterns of Corollary 10 |
-| `scripts/c6_alt_and_sec8.py` | Theorem 9, Lemma 8, rows 30 and 33, the §8 normalization |
-| `scripts/c7_limits.py` | the limits in (6) and Corollary 6 |
-| `scripts/out/` | outputs |
-
-Run with `python3 -I scripts/<name>.py` from inside `scripts/` (needs `mpmath` and `sympy`; the figures need `matplotlib`). `d2_certificate.py` takes a few minutes.
-
-## Cite
-
-See [CITATION.cff](CITATION.cff). DOI: to be added on release.
-
-## License
-
-CC BY 4.0.
+See [CITATION.cff](CITATION.cff). The manuscript and supplement are licensed under CC BY 4.0.

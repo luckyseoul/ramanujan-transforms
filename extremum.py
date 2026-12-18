@@ -7,7 +7,8 @@ from sympy.polys.fields import field
 
 K, s = field('s', QQ)
 R,t = ring("t", K)
-domains = {2:F(30,1000),3:F(14,1000),4:F(15,1000)}
+core_domains = {2:F(30,1000),3:F(14,1000),4:F(15,1000)}
+domains = {2:F(40,1000),3:F(18,1000),4:F(21,1000)}
 
 
 def coefficients(p, lo, hi):
@@ -39,8 +40,9 @@ def derivative(f):
     return R.from_dict({k:a.diff(s) for k,a in f.items()})
 
 
-def check(r):
-    right = domains[r]
+def check(r, right=None):
+    if right is None:
+        right = domains[r]
     m = 3 if r == 3 else 2
     x = 1-((1-s)/(1+(r-1)*s))**m
     u = s**m

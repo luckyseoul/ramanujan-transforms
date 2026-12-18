@@ -13,6 +13,9 @@ PASS r=4 X=0.08: grid min at x=0.08, w=0.29333; claimed pair (X, 0.29333333) giv
 PASS r=2 X=0.1111: grid min at x=0.11111, w=0.27778; claimed pair (X, 0.27777778) gives C=23.6566164931 <= grid 23.6566164931
 PASS r=3 X=0.1111: grid min at x=0.11111, w=0.27778; claimed pair (X, 0.27777778) gives C=1976.30760477 <= grid 1976.30760477
 PASS r=4 X=0.1111: grid min at x=0.11111, w=0.27778; claimed pair (X, 0.27777778) gives C=88.4723859486 <= grid 88.4723859486
+PASS r=2 X=0.1464: grid min at x=0.14645, w=0.26011; claimed pair (X, 0.26011003) gives C=23.1621944579 <= grid 23.1621944579
+PASS r=3 X=0.1464: grid min at x=0.14645, w=0.26011; claimed pair (X, 0.26011003) gives C=1785.5023671 <= grid 1785.5023671
+PASS r=4 X=0.1464: grid min at x=0.14645, w=0.26011; claimed pair (X, 0.26011003) gives C=85.1242203098 <= grid 85.1242203098
 PASS r=2: max over 2<=n<400 of n M_n/(M_1 B^(n-1)) = 0.84375 < 1, so H < 1/(1-Z) = 1/l^2
 PASS r=3: max over 2<=n<400 of n M_n/(M_1 B^(n-1)) = 0.833333 < 1, so H < 1/(1-Z) = 1/l^2
 PASS r=4: max over 2<=n<400 of n M_n/(M_1 B^(n-1)) = 0.820313 < 1, so H < 1/(1-Z) = 1/l^2

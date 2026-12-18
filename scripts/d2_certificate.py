@@ -1,7 +1,9 @@
-"""v6 Section 4.5: independent exact rebuild of the 71-function sign certificate
-(rows of 4.2, 4.3 and the t-polynomials of 4.4), each tested on 0 < s <= s_b with the
-Bernstein-type expansion (1+z)^d f(s_b z/(1+z))."""
-import sys, time
+"""Independent rebuild of the v7 sign certificate through z = 1/2.
+
+Test all 71 expressions from Sections 4.2–4.4 on 0 < s <= s_b via
+(1+Y)^d f(s_b Y/(1+Y)). The larger intervals include the v6 region.
+"""
+import sys
 import sympy as sp
 s, Y, t = sp.symbols('s Y t')
 ok = True
@@ -16,9 +18,11 @@ def cert(expr, R):
         d = p.degree(); cs = p.all_coeffs()[::-1]
         q = sp.Poly(sum(cs[i]*(R*Y)**i*(1+Y)**(d-i) for i in range(d+1)), Y)
         co = q.all_coeffs()
-        res &= all(c >= 0 for c in co) and co[0] > 0
+        # A degree drop would mean p(R) = 0 at the included right endpoint.
+        res &= q.degree() == d and all(c >= 0 for c in co) and co[0] > 0
     return res, max(pn.degree(), pd.degree())
-SB = {2: sp.Rational(30, 1000), 3: sp.Rational(14, 1000), 4: sp.Rational(15, 1000)}
+SB = {2: sp.Rational(40, 1000), 3: sp.Rational(18, 1000), 4: sp.Rational(21, 1000)}
+CAP = (2 - sp.sqrt(2))/4
 CLAIM = {2: [16, 16, 32, 7, 8, 25], 3: [37, 43, 70, 13, 19, 52], 4: [17, 42, 32, 9, 9, 27]}
 rows = ['row 1 (I, delta, q0-e, limit, F-(h))', 'row 2 (separation)', "row 3 (4.3 signs)",
         'row 4 (coefficients of A)', 'row 5 (coefficients of B)', 'row 6 (coefficients of D)']
@@ -27,7 +31,10 @@ RS = [int(a) for a in sys.argv[1:]] or [2, 3, 4]
 for r in RS:
     m = 2 if r != 3 else 3; R = SB[r]
     x = sp.cancel(1 - ((1-s)/(1+(r-1)*s))**m)
-    chk(f'r={r}: x(s_b) = {float(x.subs(s, R)):.6f} > 1/9', x.subs(s, R) > sp.Rational(1, 9))
+    xb = x.subs(s, R)
+    # x < 5/31 gives the strict separation sqrt(5x(1+x)) > 6x.
+    chk(f'r={r}: (2-sqrt(2))/4 < x(s_b) = {xb} < 5/31',
+        CAP < xb < sp.Rational(5, 31))
     lam = 1-2*x; u = s**m; l = 1-2*u; Z = 4*u*(1-u)
     J = {2: (1+s)**2, 3: (1+2*s)**2, 4: 1+3*s}[r]
     D = {2: 2*s*(1-s), 3: 4*s*(1-s**3)/(1+2*s), 4: 3*s*(1-s**2)/(1+3*s)}[r]
@@ -74,11 +81,14 @@ for r in RS:
         tests.append([(f'[t^{k}]{name}', cof[k]) for k in range(deg+1)])
     nfun = sum(len(rw) for rw in tests); total += nfun
     for ri, rw in enumerate(tests):
-        maxd = 0; allok = True; t0 = time.time()
+        maxd = 0; allok = True
         for name, ex in rw:
             res, dg = cert(ex, R); maxd = max(maxd, dg); allok &= res
             if not res: print(f'   r={r} {name}: FAILS', flush=True)
-        chk(f'r={r} {rows[ri]}: {len(rw)} functions positive on (0, {R}]; max degree {maxd} (paper {CLAIM[r][ri]}) [{time.time()-t0:.0f}s]', allok)
+        chk(f'r={r} {rows[ri]}: {len(rw)} positive on (0, {R}]; max degree {maxd} (paper {CLAIM[r][ri]})',
+            allok and maxd == CLAIM[r][ri])
     print(f'   r={r}: {nfun} functions', flush=True)
 if RS == [2, 3, 4]: chk(f'total functions {total} (paper 71)', total == 71)
 print('ALL PASS' if ok else 'SOME FAIL')
+if not ok:
+    sys.exit(1)

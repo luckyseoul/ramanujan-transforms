@@ -48,10 +48,10 @@
 \vspace{0.6em}
 Nicholas Perry\qquad\href{https://orcid.org/0009-0006-4412-4445}{ORCID 0009-0006-4412-4445}\hfill Independent researcher, Council Bluffs, Iowa
 
-{\small\sffamily\textcolor{teal}{\textbf{Unpublished draft preprint}}\textcolor{slate}{\quad Version of 18 December 2026. Not peer reviewed and not yet posted to any archive.}\par}
+{\small\sffamily\textcolor{teal}{\textbf{Unpublished draft preprint}}\textcolor{slate}{\quad Version 7, 18 December 2026. Not peer reviewed and not yet posted to any archive.}\par}
 \vspace{0.3em}
 
-\lab{Abstract.}We compare reciprocal partial sums of Ramanujan-type series before and after a quadratic or cubic transformation that divides the truncation length by its degree. On explicit regions the normalized error gain increases strictly in both the transformation count and the retained length. Its supremum in signatures two, three and four is $64$, $11664$ and $256$, respectively. We prove that the three minimizing weights are strictly ordered before imposing a common upper bound and determine exactly when that bound forces the minima to coincide. We also locate transition curves for small weights, prove distinct monotonicity laws for alternating series and classify twenty-five formulas for $1/\pi$.
+\lab{Abstract.}We compare reciprocal partial sums of Ramanujan-type series before and after a quadratic or cubic transformation that divides the truncation length by its degree. For $0<z\le1/2$ and explicit weight intervals, the normalized error gain increases strictly in both the transformation count and the retained length. Its supremum in signatures two, three and four is $64$, $11664$ and $256$, respectively. We prove that the three minimizing weights are strictly ordered before imposing a common upper bound and determine exactly when that bound forces the minima to coincide. We also locate transition curves for small weights, prove distinct monotonicity laws for alternating series and classify twenty-five formulas for $1/\pi$. All eleven with positive argument satisfy the same theorem.
 
 {\small\color{slate}2020 Mathematics Subject Classification: Primary 33C20, 33C05; Secondary 40A05, 11Y60.\quad Keywords: Ramanujan-type series, quadratic transformation, cubic transformation, truncation error, sharp inequality.\par}
 
@@ -96,10 +96,12 @@ E_{k,N}=\Bigl|\frac{1}{S_{k,N}}-\frac1S\Bigr|,\qquad G_{k,N}=\Bigl(\frac{E_{k,mN
 \end{equation}
 An error is used only for nonzero partial sums. In particular $a=0$ poses no problem in (4), since $S_{0,1}$ does not occur in any gain. A common scaling of $a,b$ cancels in $G$. Special triples yield $S=1/\pi$, but the comparison itself requires no evaluation of $S$.
 
+Set $X_*=(2-\sqrt2)/4$. On $0<x<1/2$, the condition $x\le X_*$ is equivalent to $z\le1/2$. This cutoff includes the largest positive argument in Section 7. We do not claim it is maximal.
+
 \begin{thmbox}
 \lab{Theorem 1.}\textit{Let $k\ge0$ and $N\ge1$ be integers. Suppose the starting pair belongs to}
 \begin{equation}\tag{5}
-0<x\le1/9,\qquad \ell_r(x)\le w\le W(x):=\frac13-\frac x2,\qquad \ell_2(x)=\ell_4(x)=x,\quad \ell_3(x)=0.
+0<x\le X_*,\qquad \ell_r(x)\le w\le W(x):=\frac13-\frac x2,\qquad \ell_2(x)=\ell_4(x)=x,\quad \ell_3(x)=0.
 \end{equation}
 \textit{Then $G_{k,N}$ is strictly increasing in each index. With $d_k=v_k^m/v_{k+1}$,}
 \begin{equation}\tag{6}
@@ -113,11 +115,11 @@ C^NE_{k+1,N}\le E_{k,mN}<B^{(m-1)N}E_{k+1,N},\qquad C=E_{0,m}/E_{1,1}.
 \end{thmbox}
 
 \begin{thmbox}
-\lab{Theorem 2.}\textit{For $0<x\le1/9$, the first gain $C_r(x,w)=G_{0,1}$ has a unique minimizing weight $\omega_r(x)$ over all $w\ge0$. These weights increase strictly with $x$ and satisfy}
+\lab{Theorem 2.}\textit{For $0<x\le X_*$, the first gain $C_r(x,w)=G_{0,1}$ has a unique minimizing weight $\omega_r(x)$ over all $w\ge0$. These weights increase strictly with $x$ and satisfy}
 \begin{equation}\tag{7}
 3x<\omega_3(x)<5x<\omega_4(x)<\sqrt{5x(1+x)}<\omega_2(x).
 \end{equation}
-\textit{If the upper limit on $x$ in (5) is reduced to any $0<X\le1/9$, the unique minimizer over that region is}
+\textit{If the upper limit on $x$ in (5) is set to any $0<X\le X_*$, the unique minimizer over that region is}
 \begin{equation}\tag{8}
 \bigl(X,\min\{\omega_r(X),W(X)\}\bigr).
 \end{equation}
@@ -125,25 +127,25 @@ C^NE_{k+1,N}\le E_{k,mN}<B^{(m-1)N}E_{k+1,N},\qquad C=E_{0,m}/E_{1,1}.
 \[
 0.077321922945<\tau_3<0.077321922946.
 \]
-\textit{In particular, at $X=1/9$ the common minimizing pair is}
+\textit{In particular, at $X=X_*$ the common minimizing pair is}
 \[
-(x,w)=(1/9,\,5/18).
+(x,w)=\bigl(X_*,W(X_*)\bigr)=\left(\frac{2-\sqrt2}{4},\,\frac{2+3\sqrt2}{24}\right).
 \]
-\textit{The minimum $C_{*,r}$ lies strictly between the entries in the corresponding row.}
+\textit{For this cutoff the minimum $C_{*,r}$ lies strictly between the entries in the corresponding row.}
 \[
 \begin{array}{crr}
 \toprule
 r & \text{Lower endpoint} & \text{Upper endpoint}\\
 \midrule
-2 & 23.656616493089645 & 23.656616493089646\\
-3 & 1976.307604772334477 & 1976.307604772334478\\
-4 & 88.472385948642275 & 88.472385948642276\\
+2 & 23.162194457901112 & 23.162194457901113\\
+3 & 1785.502367103527961 & 1785.502367103527962\\
+4 & 85.124220309824571 & 85.124220309824572\\
 \bottomrule
 \end{array}
 \]
 \end{thmbox}
 
-Theorem 1 is analytic. Theorem 2 uses the exact sign checks in Section 4. The unrestricted weights in (7) concern $G_{0,1}$ alone. The full comparison in both indices is asserted on (5).
+We first prove Theorem 1 analytically for $x\le1/9$ in Section 3. Sections 4.1--4.6 prove Theorem 2 on the full region using only the first gain and exact sign checks. Section 4.7 then completes Theorem 1 up to $X_*$. The unrestricted weights in (7) concern $G_{0,1}$ alone.
 
 \section{Classical identities and the error factors}
 
@@ -155,7 +157,7 @@ Here the intermediate square has upper parameters $1/(2r)$ and $1/2-1/(2r)$ and 
 \[
 x=1-\Bigl(\frac{1-s}{1+(r-1)s}\Bigr)^m,\qquad F(x)=JF(u).
 \]
-The second equality follows by squaring Landen's identity [8, 15.8.21], Ramanujan's cubic transformation [8, 15.8.33], or the signature-four transformation [1, Theorem 9.4], respectively. Differentiating and using $Jx(1-x)\,\mathrm du/\mathrm dx=mu(1-u)$ gives (2) and preservation of $S$.
+The second equality follows by squaring Landen's identity [8, 15.8.21], Ramanujan's cubic transformation [8, 15.8.33], or the signature-four transformation [1, Theorem 9.4, Eq.~(9.5)], respectively. Differentiating and using $Jx(1-x)\,\mathrm du/\mathrm dx=mu(1-u)$ gives (2) and preservation of $S$.
 
 At a given level suppress $k$, and denote transformed quantities by a superscript $+$ when needed. Put $R_n=S-S_n$, $H_n=R_n/T_n$ for $n\ge1$. Comparing first omitted terms and using $E_{k,n}=|R_n/(SS_n)|$ gives
 \begin{gather}
@@ -193,13 +195,13 @@ By convexity in $i$ the average is at least the summand at $i=(m-1)/2$. Its deno
 \]
 for $p\ge1/4$, $j\ge1$. Direct calculation gives the three displayed initial ratios. The limit follows from $f(y)\to B$, and $\prod_{j=0}^{N-1}(h_N/h_j)\ge h_1/h_0$.\qedbox
 
-\section{Uniform comparison on the positive regions}
+\section{Uniform comparison for \texorpdfstring{$0<x\le1/9$}{0 < x <= 1/9}}
 
-We first bound the change of argument. Throughout (5),
+Throughout the estimates in this section we assume (5) with the additional restriction $x\le1/9$. We first bound the change of argument.
 \begin{equation}\tag{11}
 0<u<x^2/14\le x/126,\qquad w<P\le w+x.
 \end{equation}
-Indeed $s=x/[(1+(r-1)t)(1+t+\cdots+t^{m-1})]$. For the two quadratic cases $s\le x/(1+\sqrt{1-x})^2$, and in the cubic case $s<x/8$. For $r=4$ we also have $s<x/7$. In (3) we have $J-1\le x$ and $D\le2x/3$, by these bounds and $s<1/32$. Since $w\le1/3$, this proves (11). Now $w_+=P/m\le2/9$, and for $m=2$ we have $w_+>x/2>u$. Thus (5) is invariant.
+Indeed $s=x/[(1+(r-1)t)(1+t+\cdots+t^{m-1})]$. For the two quadratic cases $s\le x/(1+\sqrt{1-x})^2$, and in the cubic case $s<x/8$. For $r=4$ we also have $s<x/7$. In (3) we have $J-1\le x$ and $D\le2x/3$, by these bounds and $s<1/32$. Since $w\le1/3$, this proves (11). Now $w_+=P/m\le2/9$, and for $m=2$ we have $w_+>x/2>u$. Thus this smaller region is invariant.
 
 Direct substitution gives
 \begin{equation}\tag{12}
@@ -215,7 +217,7 @@ For $r=2$ divide by $(1-x)^3$ to get $[1+x^2/(4t(1+t)^2)]^3\le(1+x^2/14)^3\le1+x
 \end{equation}
 
 \begin{thmbox}
-\lab{Lemma 5.}\textit{Under (5) we have}
+\lab{Lemma 5.}\textit{Under (5) with $x\le1/9$ we have}
 \begin{gather}
 \frac{1-2x}{1+x/2}<L_N\le1-\frac{5x}3,\qquad (L_{N+1}/L_N)^N\ge41/42,\tag{15}\\
 1<V_N\le1+\tfrac32xz^{2N-2},\qquad V_N^N<6/5.\tag{16}
@@ -293,9 +295,9 @@ by Lemma 3 and (11). Lemmas 4 and 5 therefore bound the right side of (19) from 
 \[
 \frac{21}{10}\,\frac{49}{81}\,\frac{41}{42}\,\frac{99}{100}\,\frac56=\frac{22099}{21600}>1.
 \]
-Now $A_N^{1/N}\to B^{m-1}$ by Lemma 4, and $K_N$ is bounded above and away from zero for fixed $k$. This proves (6). The minimum and the supremum follow by monotonicity, taking first $k$ and then $N$ to infinity for the latter. This proves Theorem 1.\qedbox
+Now $A_N^{1/N}\to B^{m-1}$ by Lemma 4, and $K_N$ is bounded above and away from zero for fixed $k$. This proves (6). The minimum and the supremum follow by monotonicity, taking first $k$ and then $N$ to infinity for the latter. This proves Theorem 1 for $x\le1/9$.\qedbox
 
-Stirling's formula gives $A_N\sim m^{-3/2}B^{(m-1)N}$. Since $1-z=\lambda^2$, the limits of $L_N$, $H_{mN}/H_N^+$, $V_N$ give the more precise relation
+For the following two consequences we use the full theorem, completed in Section 4.7. Stirling's formula gives $A_N\sim m^{-3/2}B^{(m-1)N}$. Since $1-z=\lambda^2$, the limits of $L_N$, $H_{mN}/H_N^+$, $V_N$ give the more precise relation
 \[
 \frac{E_{k,mN}}{E_{k+1,N}}\sim\frac{\lambda_+}{m^{3/2}\lambda}(B^{m-1}d_k)^N\qquad(N\to\infty,\ k\text{ fixed}).
 \]
@@ -345,7 +347,7 @@ The ratio $\mathcal R$ increases strictly with $w$. Indeed it is a positive cons
 \centering
 \includegraphics[width=0.86\textwidth]{figures/fig1_weights.png}
 \par\vspace{0.2em}
-{\small\color{slate}\textbf{Figure 1.} Minimizing weights as the cutoff $X$ varies. The three curves encounter $W(X)=1/3-X/2$ in the order $2,4,3$. At $X=1/20$ only the quadratic cases agree. At $X=1/9$ all three agree.\par}
+{\small\color{slate}\textbf{Figure 1.} Minimizing weights as the cutoff $X$ varies. The three curves encounter $W(X)=1/3-X/2$ in the order $2,4,3$. At $X=1/20$ only the quadratic cases agree. They agree for $\tau_3\le X\le X_*$.\par}
 \end{figure}
 
 \head{4.2. Location and order of the turning points.}
@@ -362,7 +364,7 @@ Let $h=5x$ for $r=2,4$ and $h=3x$ for $r=3$. The checks give $F_-(h)>0$ and
 \]
 There is exactly one root $\omega_r(x)>h$ of $\mathcal R=1$, and (21) gives the strict minimum. For $r=3$ we also have $F_+(5x)>0$.
 
-To separate the quadratic cases set $v_*=\sqrt{5x(1+x)}>6x$. Write $F_-(w)$ for $r=2$ or $F_+(w)$ for $r=4$ as $a_0+a_1w+a_2w^2$, and set $A=a_0+a_2v_*^2$. In signature two the checks give $a_1>0$, $A+6xa_1>0$. In signature four they give $A>0$, $A^2-v_*^2a_1^2>0$. In both cases $A+a_1v_*>0$, proving (7).
+To separate the quadratic cases set $v_*=\sqrt{5x(1+x)}>6x$, since $x\le X_*<5/31$. Write $F_-(w)$ for $r=2$ or $F_+(w)$ for $r=4$ as $a_0+a_1w+a_2w^2$, and set $A=a_0+a_2v_*^2$. In signature two the checks give $a_1>0$, $A+6xa_1>0$. In signature four they give $A>0$, $A^2-v_*^2a_1^2>0$. In both cases $A+a_1v_*>0$, proving (7).
 
 \head{4.3. How the unconstrained weights move.}
 We show $\partial_s\log\mathcal R<0$ at every fixed $w\ge h$. In particular the root $\omega_r$ moves strictly upward, by implicit differentiation. All derivatives here are taken before using the bound $w\ge h$. Differentiating the mean gives
@@ -406,7 +408,7 @@ HC_r'\le HV'+(VQ)'\le V'/l^2+(VQ)'<0.
 The same proof on the upper edge uses the leading coefficients after dividing the three polynomials by $t$, $t^2$, $t^4$, respectively. Each point with $x<X$ therefore admits a strictly smaller gain at $X$ with the same relative position in the weight interval. Minimizing there proves (8), since $\omega_r(X)>\ell_r(X)$.
 
 \head{4.5. Exact sign certificate.}
-We give the full list of tests. The right endpoints $s_b$ for signatures $2,3,4$ are $0.030$, $0.014$, $0.015$, respectively. Substitution gives $x(s_b)>1/9$. Each row lists expressions positive on $0<s\le s_b$. The last three entries give the largest numerator or denominator degree after cancellation in that row.
+We give the full list of tests. The right endpoints $s_b$ for signatures $2,3,4$ are $0.040$, $0.018$, $0.021$, respectively. Direct substitution gives $X_*<x(s_b)<5/31$ in each case. Each row lists expressions positive on $0<s\le s_b$. The last three entries give the largest numerator or denominator degree after cancellation in that row.
 \[
 \begin{array}{lrrr}
 \toprule
@@ -425,7 +427,7 @@ The separation tests are $a_1$, $A+6xa_1$ for $r=2$, $F_+(5x)$ for $r=3$, and $A
 \[
 (1+z)^df\Bigl(\frac{s_bz}{1+z}\Bigr)=\sum_{i=0}^d[s^i]f\,s_b^iz^i(1+z)^{d-i}.
 \]
-The exact check in \texttt{extremum.py} gives nonnegative coefficients and a positive leading coefficient in every case. This proves positivity for $z>0$ and at $s=s_b$.
+The exact check in \texttt{extremum.py}, run at these endpoints by \texttt{row30\_check.py}, gives nonnegative coefficients and a positive leading coefficient in every case. This proves positivity for $z>0$ and at $s=s_b$.
 
 \head{4.6. The three cutoffs.}
 Because each $\omega_r$ increases strictly and $W$ decreases strictly, there can be at most one crossing for each signature. The following entries give lower endpoints of open intervals of width $10^{-12}$.
@@ -442,7 +444,51 @@ r & \text{Crossing }\tau_r & \text{Unrestricted weight }\omega_r(1/9)\\
 \]
 For the $\tau_r$ column $\mathcal R(x,W(x))-1$ is positive at the left endpoint and negative at the right. For the $\omega_r(1/9)$ column, $\mathcal R(1/9,w)-1$ is negative at the left endpoint and positive at the right. To check these signs, \texttt{cutoffs.py} sums the zeroth and first moments of $g_n$ through $n=24$, using outward rounding with $512$ fractional bits. The two remainders are bounded above by $g_{25}/(1-Z)$ and $g_{25}(25+Z/(1-Z))/(1-Z)$, respectively, by the ratio bound. This proves existence as well as the enclosures.
 
-By (7) and (8), the three constrained minimizing pairs agree precisely when $X\ge\tau_3$. At $X=1/20$, for example, both quadratic weights equal $37/120$, while the same interval check gives $0.192270997788<\omega_3(1/20)<0.192270997789$. At $X=1/9$ all three weights equal $W(1/9)=5/18$. Section 8 gives the enclosures for the minimum gains. This proves Theorem 2.\qedbox
+By (7) and (8), the three constrained minimizing pairs agree precisely when $X\ge\tau_3$. At $X=1/20$, for example, both quadratic weights equal $37/120$, while the same interval check gives $0.192270997788<\omega_3(1/20)<0.192270997789$. At $X=1/9$ all three constrained weights equal $5/18$. At $X=X_*$ they equal $W(X_*)$. The procedure in Section 8 gives the enclosures at both cutoffs. This proves Theorem 2.\qedbox
+
+\head{4.7. Completing the proof of Theorem 1 for $1/9\le x\le X_*$.}
+Assume (5) with \(x\ge1/9\). All estimates below concern level zero unless marked otherwise. We use (9)--(10) and write \(B_{k,N}=G_{k,N}/A_N^{1/N}\).
+
+\textit{Entry after one step.} Equations (2)--(3) and the bounds in Section 4.5 on \(s\) give
+\(0<u<1/625,\ 1<J<1.1,\ 0<D<0.1\). Thus \(w<P=Jw+D<0.41\), since \(w\le5/18\).
+We have \(w_+=P/m<W(u)\) and, in both quadratic cases, \(w_+>x/2>u\). Hence from level one onward we are in the invariant part of (5) with \(x\le1/9\). Also \(z_+<4/625\).
+
+\textit{One retained term.} By (12), \(d\) decreases with \(x\). For fixed \(x\) in the band, \(C_r\) decreases with \(w\) up to the cap by (21)--(22), since all three crossings precede \(1/9\). Also \(V_1=P/Y\) decreases with \(w\) by Section~4.1. Along \(w=\ell_r(x)\), Section~4.4 gives decreasing \(C_r\) and increasing \(V_1\). Thus the upper bounds on \(B_{0,1}=C_r/A_1\) and \(V_1\) need only the left and right endpoints, respectively. The directed interval method of Section 8 gives
+\[
+\begin{array}{c|ccc}
+ r&\text{range of }d & B_{0,1} & V_1\\ \hline
+ 2,4 & (0.59,0.71) & <0.93 & <1.24\\
+ 3   & (0.47,0.58) & <0.78 & <1.24 .
+\end{array}
+\qquad K_1=B_{0,1}/d<5/3 .
+\]
+
+\textit{Tail and partial sum bounds.} Since \(\lambda\ge1/\sqrt2\) and \(P<0.41\), (10) gives \(L_N>1/2\). For \(N\ge2\),
+\[
+ L_N\le 1-\frac{2(x-u)}{1+w/(mN)}
+ <1-\frac{2(1/9-1/625)}{1+5/72}<4/5 .
+\]
+By Lemmas 3--4, \(R_{mN}/R_N^+>(27\cdot0.47)^N(1-4/625)/2>1\), so \(V_N>1\).
+For \(m=2\), \(T_1/T_0\le(1-x)^2/2\) gives \(T_1/S_2<1/3\). Hence
+\(R_2/S_2<(1/3)(27/32)z/(1-z)\le9/32\).
+For \(m=3\), \(T_2/T_1\le27z/32\) gives \(T_2/S_3\le27/91\), so \(R_3/S_3<(27/91)z/(1-z)\le27/91\).
+In both cases \(R_m/S_m<0.30\). Shifting the positive tail by \(m(N-1)\) terms and using Lemma 3 gives
+\[
+ 0<V_N-1\le R_{mN}/S_{mN}<0.30\cdot 4^{1-N}.
+\]
+For \(N\ge2\) this implies \(V_N<43/40\) and \(V_N^N\le \exp(0.15)<6/5\), since \(N\cdot 4^{1-N}\le1/2\).
+Therefore \(K_N<(4/5)\cdot 2\cdot(43/40)=1.72\).
+
+\textit{Comparison.} For \(N\ge2\), \(B_{0,N}<0.71\sqrt{1.72}<0.94\). Together with the one-term bounds and (18) at level one, this gives \(B_{0,N}<0.94<1-9u<B_{1,N}\) for every \(N\).
+With \(p=w/(m\lambda)\), \(q=P/(m\lambda_+)\), we have \(p-q\le(5/36)(\sqrt2-1)<0.06\).
+The ratio identity in Lemma 5, \(N/[(N+p)(N+1+q)]\le1/2\) and Bernoulli's inequality give \((L_{N+1}/L_N)^N>0.97\). Lemma 3 gives \((H_N^+/H_{N+1}^+)^N\ge1-3z_+/2>0.99\). Since \(H_{mN}\) increases and \(V_{N+1}>1\), (19) and Lemma 4 give
+\[
+ \left(\frac{G_{0,N+1}}{G_{0,N}}\right)^{N(N+1)}
+ >\frac{2.17\cdot0.97\cdot0.99}{K_NV_N^N}>1,\qquad
+ K_NV_N^N<\max\{(5/3)\cdot 1.24,\ 1.72\cdot1.2\}<2.07 .
+\]
+Section 3 covers later levels. Since \(K_N>(1-z_+)/2\) and \(K_N\) is bounded above, (6) follows as in Section~3.2. Strict growth and the limits give the sharp comparison. This completes the proof of Theorem 1.\qedbox
+
 
 \section{A boundary for the quadratic transformations}
 
@@ -562,7 +608,7 @@ Finally $K_N<8/5$, and $w/(3\lambda)\le1/12$ gives $(L_{N+1}/L_N)^N\ge23/24$ as 
 \]
 The bound on $|V_N-1|$ and Bernoulli's inequality give $(V_{N+1}/V_N)^N\ge1-1/8-1/40=17/20$, since $N5^{1-N}\le1$. Thus (19) exceeds $3(5/8)(23/24)(3/4)(99/100)(17/20)>1$. Lemma 4 now gives the infimum.\qedbox
 
-\section{Twenty-five formulas for $1/\pi$}
+\section{Twenty-five formulas for \texorpdfstring{$1/\pi$}{1/pi}}
 
 Use the numbering in Milla and Chen [7, Table 1], rows 12--36. The signature-four entries also occur in Chan and Cooper [3, Table 4]. After removing a common positive factor, the terms have the form $M_n(z/B)^n(n+\eta)$. The conversion is
 \[
@@ -583,15 +629,15 @@ Use the numbering in Milla and Chen [7, Table 1], rows 12--36. The signature-fou
 \end{array}
 \]
 \end{thmbox}
-\textit{Proof. Checking the regions.} Row 18 gives $x=w=1/9$. Rows 19--23 have $0<z\le1/9$, $1/25<\eta\le1/8$, hence $x<1/33<9/250<w\le1/8$. Rows 31, 32, 35 and 36 have $0<z\le1/4$, $1/9<\eta\le1/6$, hence $x<1/14$ and $\sqrt3/18<w\le1/6$. These ten entries satisfy (5).
-
-Rows 12--17 and 34 have $Z=|z|\le1/4$, $X=-x<1/16$, $2X<w<1/5$. Indeed row 12 has $\eta=3/20$, rows 13--17 have $Z<1/15$, $1/20<\eta\le8/65$, and row 34 has $Z=1/8$, $\eta=1/6$. Row 33 gives $Z=1$, $w=\sqrt2/4$, within the quadratic range of Theorem 9. For the cubic alternators, row 27 has $X=1/8$, $w=1/4$. The other five rows have $Z\le1/16$, $1/20<\eta<1/6$, giving $2X<w<1/4$. It remains to check row 30 and increase in $N$ at level zero of the quadratic alternators.
-
-\textit{Row 30.} Here $z=1/2$, $w=1/(6\sqrt2)$. Substitution gives $11/625<s<1/50$ by cubing, $u<1/125000$, $w/3<w_+<1/10$, so the first step enters (5). We have $1/3<d<1/2$ from $v=1/216$, $v_+=u(1-u)/27$, and $z_+<1/10000$. With $p=w/(3\lambda)=1/18$, $q=w_+/\lambda_+$,
+\textit{Proof. Checking the regions.} For positive entries, $W(x)=1/12+\lambda/4$. Thus (5) follows from the rational tests
 \[
-1/2<L_N=\frac{\lambda}{\lambda_+}\,\frac{N+p}{N+q}<3/4,\qquad (L_{N+1}/L_N)^N\ge35/36.
+0<z\le1/2,\quad \eta\ge0,\quad
+(1-z)\max(0,12\eta-3)^2\le1,\qquad
+(1-z)(2\eta+1)^2\ge1\quad(r=2,4\ \text{only}).
 \]
-Thus $R_{3N}>R_N^+$, since $A_N\ge2800^N$ and $H_N^+<1/(1-z_+)$. Moreover $T_3/T_0=33600\cdot19/216^3<1/14$ gives $0<V_N-1<8^{1-N}/7$, hence $V_N^N<6/5$. Now $K_N<12/7$, $B_{0,N}<6/7<B_{1,N}$ by (18), and (19) exceeds $3(7/12)(35/36)(99/100)(5/6)>1$.
+Indeed, the last two tests express $w\le W(x)$ and $w\ge x$, respectively, after squaring nonnegative quantities. All eleven positive entries pass the applicable tests by substitution. Row 18 has $x=w=1/9$, and row 30 has $z=1/2$, $x=X_*$ and $w=1/(6\sqrt2)<W(X_*)$. Theorem 1 therefore covers all eleven.
+
+Rows 12--17 and 34 have $Z=|z|\le1/4$, $X=-x<1/16$, $2X<w<1/5$. Indeed row 12 has $\eta=3/20$, rows 13--17 have $Z<1/15$, $1/20<\eta\le8/65$, and row 34 has $Z=1/8$, $\eta=1/6$. Row 33 gives $Z=1$, $w=\sqrt2/4$, within the quadratic range of Theorem 9. For the cubic alternators, row 27 has $X=1/8$, $w=1/4$. The other five rows have $Z\le1/16$, $1/20<\eta<1/6$, giving $2X<w<1/4$. It remains to check increase in $N$ at level zero of the quadratic alternators.
 
 \textit{Rows 12--17 and 34.} We have $|T_1|/a\le(17/32)(1/16+9/16)<1/3$. Thus $V_N-1<\frac12\,4^{1-2N}$, giving $V_N^N<8/7$. Also $w-P<X$ by (3) and $w<1/5$. Hence $L_N<1+3X<6/5$. Since $w/(2\lambda)<1/10$, the ratio bound for $L$ is $19/20$ as in (15). It follows that $K_N<(6/5)(9/8)$. Since $-s<X/4$, we have $u=s^2<X^2/16<1/4096$, giving $z_+<4u<1/1024<1/1000$. Lemma 8 gives $(H_{2N+2}/H_{2N})^N>e^{-3/16}>0.82$. The right side of (19) exceeds
 \[
@@ -618,13 +664,31 @@ This completes the finite checks.\qedbox
 
 \section{Numerical enclosures}
 
-The base $C_{*,r}$ in Theorem 2 applies to a whole region. For an individual series the first admissible comparison is often substantially better. For example, the following intervals enclose $C=G_{0,1}$ for three positive entries of [7, Table 1].
+At the smaller cutoff $1/9$, formula (8) gives the common pair $(1/9,5/18)$. For comparison with Theorem 2, the corresponding minima lie in
+\[
+\begin{array}{crr}
+\toprule
+r & \text{Lower endpoint} & \text{Upper endpoint}\\
+\midrule
+2 & 23.656616493089645 & 23.656616493089646\\
+3 & 1976.307604772334477 & 1976.307604772334478\\
+4 & 88.472385948642275 & 88.472385948642276\\
+\bottomrule
+\end{array}
+\]
+The effect of the cutoff is visible in row 30. Its first gain exceeds the full-region minimum. Only $(k,N)=(0,1)$ falls below the cubic minimum at cutoff $1/9$, since
+\[
+\begin{aligned}2997.752562854702364&<G_{0,2}<2997.752562854702365,\\
+2799.949412725018653&<G_{1,1}<2799.949412725018654\end{aligned}
+\]
+and Theorem 1 gives strict increase in both indices. The table gives the first gain $C=G_{0,1}$ for four positive entries of [7, Table 1].
 \[
 \begin{array}{ccc rr}
 \toprule
 r & \text{Row} & z & \text{Lower endpoint} & \text{Upper endpoint}\\
 \midrule
 2 & 35 & 1/4 & 25.005212023760140 & 25.005212023760141\\
+3 & 30 & 1/2 & 1829.103669821825004 & 1829.103669821825005\\
 3 & 31 & 2/27 & 2634.655875251651084 & 2634.655875251651085\\
 4 & 23 & 99^{-4} & 104.999999457193579 & 104.999999457193580\\
 \bottomrule
@@ -643,17 +707,17 @@ For completeness we give the certification procedure. At a positive starting pai
 \[
 \frac1{S_j+T_j/(1-z)}<\frac1S<\frac1{S_j+T_j}.
 \]
-Use $j=128$ and evaluate $(1/S_m-1/S)/(1/a_+-1/S)$ by outward rounding on $2^{-512}\mathbb Z$. To avoid amplifying rounding errors in the power $v^n$, form $U_n=M_nv^n$ from $U_0=1$ using
+Use $j=128$ and evaluate $(1/S_m-1/S)/(1/a_+-1/S)$ by outward rounding on $2^{-512}\mathbb Z$. For row 30, use (4) at $(0,2)$ and $(1,1)$ with the same value of $j$, rounding the square root outward for the former. To avoid amplifying rounding errors in the power $v^n$, form $U_n=M_nv^n$ from $U_0=1$ using
 \[
 U_n=U_{n-1}z\prod_{p\in\mathcal P}\frac{n-1+p}{n}.
 \]
 For the two small errors use the displayed Ramanujan normalization, the corresponding transformed series with $j=2,1$ respectively, and $4800$ fractional bits. The supplementary table reports the infimum for each of the 25 formulas. In the alternating cubic rows the value is an exact limit, never a finite minimum.
 
 \head{Computational materials}
-The accompanying archive contains the source, verification scripts and \texttt{series.csv}. Install the dependencies in \texttt{requirements.txt} and run \texttt{python3 verify.py} to reproduce the sign checks, symbolic identities, crossing intervals and error bounds.
+The accompanying archive contains the source, verification scripts and \texttt{series.csv}. Install the dependencies in \texttt{requirements.txt} and run \texttt{python3 verify.py} to reproduce the sign checks, symbolic identities, crossing intervals and error bounds. The command \texttt{python3 row30\_check.py} runs just the enlarged-domain checks, including all eleven positive rows.
 
 \head{Use of artificial intelligence}
-OpenAI ChatGPT assisted with the results, proofs, literature search, verification code and manuscript. Google Gemini reviewed earlier drafts, identified a missing boundary term and a polynomial coefficient error, and suggested related transformations and examples.
+OpenAI ChatGPT assisted with the results, proofs, literature search, verification code and manuscript. Google Gemini reviewed earlier drafts, identified a missing boundary term and a polynomial coefficient error, and suggested related transformations and examples. Anthropic Claude assisted with manuscript preparation, figures and independent verification scripts.
 
 \head{References}
 {\small

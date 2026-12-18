@@ -1,0 +1,111 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage{amsmath,amssymb,booktabs,graphicx}
+\usepackage[margin=0.9in,headsep=15pt,headheight=15pt]{geometry}
+\usepackage[hidelinks]{hyperref}
+\ifdefined\pdfgentounicode\input{glyphtounicode}\pdfgentounicode=1\fi
+\hypersetup{pdftitle={Row 30 and sharp bounds through z = 1/2}}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt}
+\setlength{\abovedisplayskip}{6pt}
+\setlength{\belowdisplayskip}{6pt}
+\newcommand{\hdr}[1]{\par\vspace{5pt}\noindent{\large\bfseries #1}\par}
+\newcommand{\lo}{\ell_r}
+\pagestyle{myheadings}
+\markright{\footnotesize\textsf{RAMANUJAN TRANSFORMS\quad / \quad RESEARCH NOTE \hfill UNPUBLISHED DRAFT\qquad}}
+\raggedbottom
+\begin{document}
+{\LARGE\bfseries Row 30 and sharp bounds through \(z=1/2\)}\par
+{\small Companion to N.~Perry, \emph{Sharp truncation error bounds for quadratic and cubic transforms of Ramanujan-type series}, v6. Equation and section numbers refer to
+\href{https://github.com/luckyseoul/ramanujan-transforms/tree/6674058c039131567141171475d3212e7fb2b2b6}{commit \texttt{6674058}}.}
+
+\hdr{What happens in row 30}
+For signature three with \(z=1/2\) and \(\eta=1/6\), the conversion in Section~7 gives
+\[
+ x=X:=\frac{2-\sqrt2}{4}=0.1464466094\ldots,\qquad
+ w=\frac1{6\sqrt2}=0.1178511302\ldots .
+\]
+Only \(x\) violates (5). The weight lies below \(W(X)=1/3-X/2\). After one step,
+\(x_1=0.000005588698\ldots\) and \(w_1=0.06497208818\ldots\), inside (5).
+The separate argument in Section~7 correctly applies (18) at this transformed point.
+
+For row 30, \((k,N)=(0,1)\) is the \emph{only} pair below the original cubic minimum of
+\(1976.30760477\ldots\). Indeed, directed enclosures give
+\[
+ G_{0,1}=1829.10366982\ldots,\quad
+ G_{0,2}=2997.75256285\ldots,\quad
+ G_{1,1}=2799.94941272\ldots .
+\]
+Strict growth in both indices covers every other pair. The first gain is \(7.44843\%\) below the old minimum. Row 30 lies on the new right boundary, but its weight is strictly smaller than the one that minimizes the gain there.
+
+\hdr{Proposition. A common region for all eleven positive rows}
+For \(r=2,3,4\) and \(x<1/2\), enlarge (5) to the region
+\[
+ 0<x\le X \ \Longleftrightarrow\  0<z=4x(1-x)\le 1/2
+ ,\quad
+ \lo(x)\le w\le W(x),\quad \ell_2=\ell_4=x,\quad \ell_3=0 .
+\]
+Here \(W(x)=1/3-x/2\). For every such start, the gain \(G_{k,N}=(E_{k,mN}/E_{k+1,N})^{1/N}\) increases strictly in both indices and all conclusions of Theorem 1 hold. The ordering and constrained minimizer in (7)--(8) hold for every cutoff through \(X\), with the same crossing points. At cutoff \(X\) the unique minimum in each signature occurs at
+\[
+ (k,N)=(0,1),\qquad (x,w)=\left(\frac{2-\sqrt2}{4},\,\frac{2+3\sqrt2}{24}\right).
+\]
+Each minimum lies in the indicated open interval. The original constants still apply at cutoff \(1/9\).
+\begin{center}
+\begin{tabular}{crr}
+\toprule
+Signature & Lower endpoint & Upper endpoint \\
+\midrule
+2 & 23.162194457901112 & 23.162194457901113\\
+3 & 1785.502367103527961 & 1785.502367103527962\\
+4 & 85.124220309824571 & 85.124220309824572\\
+\bottomrule
+\end{tabular}
+\end{center}
+\textbf{Proof for the first gain.}
+The argument of Section~4 uses the tail bounds and the sign certificate independently of strict growth in the indices. In particular the proof of (8) compares only first gains. In signature order \(2,3,4\), replace the respective endpoints \(s_b\) in Section~4.5 by \(40/1000,18/1000,21/1000\). All 71 rational sign tests pass with the same degrees. In each case \(X<x(s_b)<5/31\), so the auxiliary inequality \(\sqrt{5x(1+x)}>6x\) in Section~4.2 remains strict. Thus (7)--(8) extend, and the increasing weights cannot recross the decreasing cap. At \(X\) all three weights exceed the cap before clipping. Evaluating the first gains there gives the table.
+\newpage
+
+\hdr{Proof of strict growth in both indices}
+Only the band \(1/9\le x\le X\) needs attention. All estimates below concern level zero unless marked otherwise. We use (9)--(10) and write \(B_{k,N}=G_{k,N}/A_N^{1/N}\).
+
+\textbf{Entry after one step.} Equations (2)--(3) and the three bounds on \(s\) give
+\(0<u<1/625,\ 1<J<1.1,\ 0<D<0.1\). Thus \(w<P=Jw+D<0.41\), since \(w\le5/18\).
+We have \(w_+=P/m<W(u)\) and, in both quadratic cases, \(w_+>x/2>u\). Hence (5) holds from level one onward. Also \(z_+<4/625\).
+
+\textbf{One retained term.} By (12), \(d\) decreases with \(x\). For fixed \(x\) in the band, \(C_r\) decreases with \(w\) up to the cap by (21)--(22), since all three crossings precede \(1/9\). Also \(V_1=P/Y\) decreases with \(w\) by Section~4.1. Along \(w=\lo(x)\), Section~4.4 gives decreasing \(C_r\) and increasing \(V_1\). Thus the upper bounds on \(B_{0,1}=C_r/A_1\) and \(V_1\) need only the left and right endpoints, respectively. Interval evaluation gives
+\[
+\begin{array}{c|ccc}
+ r&\text{range of }d & B_{0,1} & V_1\\ \hline
+ 2,4 & (0.59,0.71) & <0.93 & <1.24\\
+ 3   & (0.47,0.58) & <0.78 & <1.24 .
+\end{array}
+\qquad K_1=B_{0,1}/d<5/3 .
+\]
+
+\textbf{Tail and partial sum bounds.} Since \(\lambda\ge1/\sqrt2\) and \(P<0.41\), (10) gives \(L_N>1/2\). For \(N\ge2\),
+\[
+ L_N\le 1-\frac{2(x-u)}{1+w/(mN)}
+ <1-\frac{2(1/9-1/625)}{1+5/72}<4/5 .
+\]
+By Lemmas 3--4, \(R_{mN}/R_N^+>(27\cdot0.47)^N(1-4/625)/2>1\), so \(V_N>1\).
+For \(m=2\), \(T_1/T_0\le(1-x)^2/2\) gives \(T_1/S_2<1/3\). Hence
+\(R_2/S_2<(1/3)(27/32)z/(1-z)\le9/32\).
+For \(m=3\), \(T_2/T_1\le27z/32\) gives \(T_2/S_3\le27/91\), so \(R_3/S_3<(27/91)z/(1-z)\le27/91\).
+In both cases \(R_m/S_m<0.30\). Shifting the positive tail by \(m(N-1)\) terms and using Lemma 3 gives
+\[
+ 0<V_N-1\le R_{mN}/S_{mN}<0.30\cdot 4^{1-N}.
+\]
+For \(N\ge2\) this implies \(V_N<43/40\) and \(V_N^N\le \exp(0.15)<6/5\), since \(N\cdot 4^{1-N}\le1/2\).
+Therefore \(K_N<(4/5)\cdot 2\cdot(43/40)=1.72\).
+
+\textbf{Comparison.} For \(N\ge2\), \(B_{0,N}<0.71\sqrt{1.72}<0.94\). Together with the one-term bounds and (18) at level one, this gives \(B_{0,N}<0.94<1-9u<B_{1,N}\) for every \(N\).
+With \(p=w/(m\lambda)\), \(q=P/(m\lambda_+)\), we have \(p-q\le(5/36)(\sqrt2-1)<0.06\).
+The ratio identity in Lemma 5, \(N/[(N+p)(N+1+q)]\le1/2\) and Bernoulli's inequality give \((L_{N+1}/L_N)^N>0.97\). Lemma 3 gives \((H_N^+/H_{N+1}^+)^N\ge1-3z_+/2>0.99\). Since \(H_{mN}\) increases and \(V_{N+1}>1\), (19) and Lemma 4 give
+\[
+ \left(\frac{G_{0,N+1}}{G_{0,N}}\right)^{N(N+1)}
+ >\frac{2.17\cdot0.97\cdot0.99}{K_NV_N^N}>1,\qquad
+ K_NV_N^N<\max\{(5/3)\cdot 1.24,\ 1.72\cdot1.2\}<2.07 .
+\]
+Theorem 1 on (5) covers later levels. Since \(K_N>(1-z_+)/2\) and \(K_N\) is bounded above, (6) follows as in Section~3.2. Strict growth and the limits give the sharp comparison. \hfill\(\square\)
+
+{\footnotesize\textbf{Reproduction.} Run \texttt{python3 row30\_check.py} beside the repository's \texttt{extremum.py}, \texttt{intervals.py} and \texttt{series.csv}. The script uses rational signs and 512-bit directed intervals. This note does not claim a maximal cutoff.}
+\end{document}

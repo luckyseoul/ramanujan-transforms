@@ -167,12 +167,20 @@ def interior(r, x, w):
             and lt(w,F(1,3)-x/2))
 
 
+def positive_region(r, z, eta):
+    """Exact form of (5) from Section 7, including equality at either boundary."""
+    return (r in (2, 3, 4) and 0 < z <= F(1, 2) and eta >= 0
+            and (1-z)*max(0, 12*eta-3)**2 <= 1
+            and (r == 3 or (1-z)*(2*eta+1)**2 >= 1))
+
+
 def table():
     stream = StringIO()
     out = csv.writer(stream, lineterminator=chr(10))
     out.writerow(['row','signature','degree','z','eta','gain_as_k_increases',
                   'attainment','infimum_lower','infimum_upper','interval_type'])
-    targets = {35:'25.005212023760140',31:'2634.655875251651084',23:'104.999999457193579'}
+    targets = {35:'25.005212023760140',30:'1829.103669821825004',
+               31:'2634.655875251651084',23:'104.999999457193579'}
     counts = [0,0,0]
     for i,(z,eta) in enumerate(inputs,12):
         r = 4 if i < 24 else 3 if i < 33 else 2
@@ -181,15 +189,7 @@ def table():
         x, w = (1-lam)/2, lam*eta
         u,P,_ = update(r,x,w,I.lift(1))
         if z > 0:
-            if i == 18:
-                check(1-z == F(7,9)**2 and eta*F(7,9)==F(1,9), i)
-            elif i == 30:
-                d = F(27,216**3)/(u*(1-u))
-                check(interior(r,u,P/m) and lt(w/3,P/m) and lt(P/m,F(1,10))
-                      and lt(F(1,3),d) and lt(d,F(1,2))
-                      and lt(F(11,625)**3,u) and lt(u,F(1,50)**3), i)
-            else:
-                check(interior(r,x,w),i)
+            check(positive_region(r,z,eta), i)
             mode, attainment = 'increasing','k=0 N=1'
             limits = bracket(gain(r,x,w))
             counts[0] += 1
@@ -227,7 +227,7 @@ def run():
     for r in expected:
         a,b = bracket(gain(r,I.lift(F(1,9)),I.lift(F(5,18))))
         check(a == expected[r], f'corner for r={r}')
-        print(f'PASS  {a} < C(*,{r}) < {b}')
+        print(f'PASS  {a} < minimum r={r} at cutoff 1/9 < {b}')
     deep_errors()
     return table()
 

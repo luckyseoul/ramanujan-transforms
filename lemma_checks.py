@@ -19,12 +19,14 @@ def require(ok, label):
 
 
 def run():
-    source = Path(__file__).with_name('ramanujan-transforms-v3.tex').read_text(encoding='utf-8')
+    sources = {name: ''.join(Path(__file__).with_name(name).read_text(encoding='utf-8').split())
+               for name in ('ramanujan-transforms.tex', 'ramanujan-transforms-v3.tex')}
     for r,m in [(2,2),(3,3),(4,2)]:
         a1 = F(coefficient(r,m),coefficient(r,1))
         a2 = F(coefficient(r,2*m),coefficient(r,2))
         ratio = a2/(a1*a1)
-        require(f'{ratio}&r={r}' in source, f'Lemma 4 printed ratio for r={r}')
+        for name, source in sources.items():
+            require(f'{ratio}&r={r}' in source, f'{name}: Lemma 4 printed ratio for r={r}')
         require(ratio > (F(3) if r==3 else F(217,100)), 'required lower bound')
         print(f'PASS  Lemma 4, r={r}: h1/h0 = {ratio}')
 
@@ -35,7 +37,9 @@ def run():
     # Compare the actual displayed polynomial with the symbolic expansion.
     coefficients = expand(factored).as_poly(s).all_coeffs()[::-1]
     require(coefficients == [5,11,6,-1,-1], 'expansion')
-    require(r'\frac{5+11s+6s^2-s^3-s^4}4' in source, 'Lemma 5 printed polynomial')
+    for name, source in sources.items():
+        require(r'\frac{5+11s+6s^2-s^3-s^4}4' in source.replace('}{4}', '}4'),
+                f'{name}: Lemma 5 printed polynomial')
     t = F(1,32)
     upper = (1+t)**2*(5+t)/4
     require(upper < F(134,100), 'one-term bound')

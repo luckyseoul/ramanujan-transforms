@@ -1,5 +1,12 @@
 # Changes
 
+## v7 (18 December 2026), unpublished draft preprint
+
+- **Theorems 1 and 2.** Extend the positive region from x ≤ 1/9 to x ≤ (2 − √2)/4, equivalently z ≤ 1/2, with the same weight bounds. Section 3 proves the original range. Section 4.7 handles the first comparison on the added interval and proves that one step returns to the original range.
+- **Sharp minima.** The common minimizing pair is now ((2 − √2)/4, (2 + 3√2)/24). The three minima are approximately 23.1621944579, 1785.5023671035 and 85.1242203098 in signature order 2, 3, 4. Section 8 retains the sharper enclosures at x ≤ 1/9.
+- **Row 30.** All eleven positive rows now use the rational tests in §7. Only the first comparison for row 30 falls below the former cubic minimum. The classification and numerical entries of `series.csv` are unchanged. The [companion note](notes/row30_extension.pdf) uses v6 numbering.
+- **Verification.** Added `row30_check.py` to `verify.py` and checked the printed Theorem 2 intervals against the computed values. Extended the 71 sign tests to s endpoints 0.040, 0.018 and 0.021. The independent computation in `scripts/d2_certificate.py` reproduces every sign and all 18 maximum degrees. Updated the numerical checks, recorded outputs, figures and PDF.
+
 ## v6 (18 December 2026), unpublished draft preprint
 
 Same title as v5. Marked as an unpublished draft preprint in the header, title block and footer.
