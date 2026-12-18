@@ -8,6 +8,10 @@ The draft has not been peer reviewed or posted to an archive.
 
 **Row 30 now falls under Theorem 1.** The positive region extends through $z=1/2$, the largest positive argument in the table. All eleven positive formulas satisfy the same theorem. Section 4.7 proves the extra step needed for starts beyond $x=1/9$. Section 8 retains the sharper bounds for the smaller region.
 
+## Credit
+
+The series go back to Srinivasa Ramanujan (*Modular equations and approximations to π*, 1914). The quadratic and cubic transformations used here are those of Ramanujan's theories of elliptic functions to alternative bases, proved by Bruce Berndt, S. Bhargava and Frank Garvan (Trans. AMS, 1995). The cubic one is the counterpart of Jacobi's identity found by Jonathan and Peter Borwein (Trans. AMS, 1991). Jesús Guillera showed how iterations of this kind come from weighted hypergeometric identities (Integral Transforms Spec. Funct., 2016). Remainders of Ramanujan-type series were studied by Xue-Feng Han and Chao-Ping Chen (Expo. Math., 2022), by Lorenz Milla (Ramanujan J., 2022) and by Lorenz Milla and Chao-Ping Chen (J. Math. Anal. Appl., 2025), whose Table 1 supplies the twenty-five formulas of §7. The rational series of signature four are also in Heng Huat Chan and Shaun Cooper (Math. Proc. Cambridge Philos. Soc., 2012). This note merely completes the last elements of their work. It compares the error before and after one transformation when the number of terms is divided by the degree of the transformation, and finds the exact worst case for each of the three transformations.
+
 ## How much does one transformation buy?
 
 Compare the absolute error in the reciprocal of a partial sum using $mN$ original terms with the error using $N$ terms after a transformation of degree $m$. The gain $G_{k,N}$ is the $N$th root of the ratio of these errors at levels $k$ and $k+1$. A gain of 100 means the error shrinks by a factor of $100^N$. The comparison uses exact arithmetic. Running time also depends on the cost of the transformation.
@@ -99,10 +103,6 @@ python3 d3_region.py
 | [SHA256SUMS](SHA256SUMS) | Run `sha256sum -c SHA256SUMS` from the repository root to check file integrity |
 
 The `scripts/c*.py` checks, `ramanujan-transforms-v3.tex`, `weights.pdf`, `plot.py`, `compare.py` and [reviewer-notes.md](reviewer-notes.md) preserve earlier work. Their equation numbers and cutoff values refer to the corresponding earlier drafts. The current paper and `d*.py` checks use the extended region.
-
-## Credit
-
-The series go back to Srinivasa Ramanujan (*Modular equations and approximations to π*, 1914). The quadratic and cubic transformations used here are those of Ramanujan's theories of elliptic functions to alternative bases, proved by Bruce Berndt, S. Bhargava and Frank Garvan (Trans. AMS, 1995). The cubic one is the counterpart of Jacobi's identity found by Jonathan and Peter Borwein (Trans. AMS, 1991). Jesús Guillera showed how iterations of this kind come from weighted hypergeometric identities (Integral Transforms Spec. Funct., 2016). Remainders of Ramanujan-type series were studied by Xue-Feng Han and Chao-Ping Chen (Expo. Math., 2022), by Lorenz Milla (Ramanujan J., 2022) and by Lorenz Milla and Chao-Ping Chen (J. Math. Anal. Appl., 2025), whose Table 1 supplies the twenty-five formulas of §7. The rational series of signature four are also in Heng Huat Chan and Shaun Cooper (Math. Proc. Cambridge Philos. Soc., 2012).
 
 ## Citation and license
 
