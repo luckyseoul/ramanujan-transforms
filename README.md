@@ -2,9 +2,9 @@
 
 Nicholas Perry ([ORCID 0009-0006-4412-4445](https://orcid.org/0009-0006-4412-4445)) · Independent researcher, Council Bluffs, Iowa · 18 December 2026
 
-**Version 7 · Unpublished draft preprint** · [Paper](ramanujan-transforms.pdf) · [LaTeX source](ramanujan-transforms.tex) · [Formula table](series.csv) · [Changes](CHANGES.md)
+**Version 7** · [Paper](ramanujan-transforms.pdf) · [LaTeX source](ramanujan-transforms.tex) · [Formula table](series.csv) · [Changes](CHANGES.md)
 
-The draft has not been peer reviewed or posted to an archive.
+Preprint, not peer reviewed.
 
 **Row 30 now falls under Theorem 1.** The positive region extends through $z=1/2$, the largest positive argument in the table. All eleven positive formulas satisfy the same theorem. Section 4.7 proves the extra step needed for starts beyond $x=1/9$. Section 8 retains the sharper bounds for the smaller region.
 

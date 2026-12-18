@@ -1,6 +1,8 @@
 # Changes
 
-## v7 (18 December 2026), unpublished draft preprint
+## v7 (18 December 2026)
+
+- **Release.** Draft-preprint marks removed from the paper, companion note, README and citation file; DOI added.
 
 - **Theorems 1 and 2.** Extend the positive region from x ≤ 1/9 to x ≤ (2 − √2)/4, equivalently z ≤ 1/2, with the same weight bounds. Section 3 proves the original range. Section 4.7 handles the first comparison on the added interval and proves that one step returns to the original range.
 - **Sharp minima.** The common minimizing pair is now ((2 − √2)/4, (2 + 3√2)/24). The three minima are approximately 23.1621944579, 1785.5023671035 and 85.1242203098 in signature order 2, 3, 4. Section 8 retains the sharper enclosures at x ≤ 1/9.
