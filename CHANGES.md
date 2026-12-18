@@ -14,7 +14,7 @@ Same title as v5. Marked as an unpublished draft preprint in the header, title b
 
 ### Review of v6
 
-All new and changed statements were reproduced independently (`scripts/d1_numeric.py`, `d2_certificate.py`, `d3_region.py`). No mathematical errors were found. One small gap in exposition: §4.4 states 1 < H < 1/l² without a reason. It holds because n·M_n/(M_1 B^(n−1)) < 1 for n ≥ 2 (at most 0.844, 0.833 and 0.820 in signatures 2, 3, 4), so H − 1 < Z + Z² + … = 1/l² − 1; a one-line remark would close it.
+All new and changed statements were reproduced independently (`scripts/d1_numeric.py`, `d2_certificate.py`, `d3_region.py`). No mathematical errors were found. One missing pointer: §4.4 stated 1 < H < 1/l² without a reason. It follows from Lemma 3 applied to the transformed series, since H = H₁⁺, z₊ = 4u(1−u) = Z and 1 − Z = l². That sentence is now in §4.4 of both the author's source and the house-layout copy (18 December 2026); `verify.py` still reproduces `checks.txt` exactly after the edit.
 
 ## v5 (18 December 2026)
 
@@ -35,6 +35,6 @@ All statements were reproduced independently (see `scripts/`). No mathematical e
 
 ## Open items for the author (as of v6)
 
-- The author's supplement (`verify.py` and its modules, `series.csv`, `requirements.txt`, `checks.txt`) is now in the repository. Its recorded output in `checks.txt` agrees with the independent review on every number it shares (71 signs, the row degrees, τ_r, the three constants, the §8 enclosures); the review did not rerun it.
-- The author's `reviewer-notes.md` covers the source checks for Berndt–Bhargava–Garvan Theorem 9.4, Chan–Cooper Tables 4–6 and the DLMF numbers, and proposes a sentence for the 1 < H < 1/l² gap in §4.4; the independent review has not repeated those source checks.
+- The author's supplement (`verify.py` and its modules, `series.csv`, `requirements.txt`, `checks.txt`) is now in the repository. `python3 verify.py` (sympy 1.14.0, mpmath 1.3.0) reproduces `checks.txt` byte for byte, and agrees with the independent review on every number it shares (71 signs, the row degrees, τ_r, the three constants, the §8 enclosures).
+- The author's `reviewer-notes.md` covers the source checks for Berndt–Bhargava–Garvan Theorem 9.4, Chan–Cooper Tables 4–6 and the DLMF numbers, and proposed the §4.4 sentence that is now in the text. DLMF 15.8.21 and 15.8.33 have since been checked and match; the Berndt–Bhargava–Garvan Theorem 9.4 and Chan–Cooper table numbering are still unchecked by the review, though the identity and all 25 input pairs reproduce numerically.
 - The row-12 constants in the arXiv version of Milla–Chen are garbled; the review used the classical series 3 + 20n at z = −1/4.
