@@ -1,0 +1,782 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage{amssymb,mathtools,booktabs,graphicx}
+\usepackage[letterpaper,margin=1in,headheight=14pt,headsep=17pt]{geometry}
+\usepackage[hidelinks]{hyperref}
+\ifdefined\pdfgentounicode\input{glyphtounicode}\pdfgentounicode=1\fi
+\hypersetup{pdftitle={Sharp truncation error bounds for quadratic and cubic transforms of Ramanujan-type series}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{prop}[theorem]{Proposition}
+\newtheorem{cor}[theorem]{Corollary}
+\newcommand{\hyp}[2]{{}_{#1}F_{#2}}
+\newcommand{\dd}{\mathrm d}
+\allowdisplaybreaks[2]
+\begin{document}
+\title[Sharp truncation bounds in signatures 2, 3 and 4]{Sharp truncation error bounds for quadratic and\\ cubic transforms of Ramanujan-type series}
+% Insert the responsible author's details and declarations after review.
+\date{}
+\subjclass[2020]{Primary 33C20, 33C05. Secondary 40A05, 11Y60}
+\keywords{Ramanujan-type series, quadratic transformation, cubic transformation, truncation error, sharp inequality}
+\begin{abstract}
+We compare reciprocal partial sums of Ramanujan-type series before and after a quadratic or cubic transformation that divides the truncation length by its degree. On explicit regions the normalized error gain increases strictly in both the transformation count and the retained length. Its supremum in signatures two, three and four is \(64\), \(11664\) and \(256\), respectively. We prove that the three minimizing weights are strictly ordered before imposing a common upper bound and determine exactly when that bound forces the minima to coincide. We also locate transition curves for small weights, prove distinct monotonicity laws for alternating series and classify twenty-five formulas for \(1/\pi\).
+\end{abstract}
+\maketitle
+
+\section{The comparison problem}
+Many series for \(1/\pi\) give a choice between taking more terms and first applying a transformation. Ramanujan's series with weight \(1103+26390n\) provides an example. One quadratic step followed by just one term reduces the absolute error by a factor of nearly 105 compared with two original terms when approximating \(\pi\). Is that ratio a lower bound for later steps? How does it change when we compare \(2N\) terms with \(N\), or \(3N\) with \(N\)?
+
+Classical transformations and the iterations derived from them are discussed in \cite{bbg,bb,guillera}. Han and Chen \cite{han} study the remainder of a Ramanujan-type series. Milla \cite{milla22} gives explicit error bounds for the Chudnovskys' series, and Milla and Chen \cite{milla} derive asymptotic expansions at fixed parameters. Here both the parameters and the truncation length change. We give finite inequalities valid at every step and identify the extremal comparisons. All comparisons concern exact arithmetic. Computing times also depend on the cost of transforming and representing the coefficients.
+
+\subsection{Notation}
+Choose a signature \(r\). The degree \(m\), scale \(B\), and coefficients \(M_n\) are as follows. The last two columns will be the limiting gains at one retained term and in the joint limit.
+\begin{center}
+\begin{tabular}{@{}ccrcrr@{}}
+\toprule
+\(r\)& \(m\)& \(B\)& \(M_n\)& \(A_1\)& \(B^{m-1}\)\\
+\midrule
+2&2&64& \(\binom{2n}{n}^3\) &27&64\\
+3&3&108& \((3n)!(2n)!/(n!)^5\)&2800&11664\\
+4&2&256& \((4n)!/(n!)^4\)&105&256\\
+\bottomrule
+\end{tabular}
+\end{center}
+For \(0<x<1/2,\ a\ge0,\ b>0\), let
+\begin{equation}\label{defs}
+ w=a/b,\quad \lambda=1-2x,\quad z=4x(1-x),\quad v=z/B,\quad
+ T_n=M_nv^n(a+bn\lambda).
+\end{equation}
+Write \(S_N=\sum_{n=0}^{N-1}T_n\), \(S=\sum_{n\ge0}T_n\). A subscript \(+\) denotes one transformation. With \(t=(1-x)^{1/m}\), put
+\begin{equation}\label{map}
+ s=\frac{1-t}{1+(r-1)t},\quad u=x_+=s^m,\quad
+ b_+=mb,\quad P=\frac{a_+}{b}=Jw+D,
+\end{equation}
+where \(D=x(1-x)\dd J/\dd x\) and
+\begin{equation}\label{JD}
+\begin{array}{c|ccc}
+ r&2&3&4\\ \hline
+ J&(1+s)^2&(1+2s)^2&1+3s\\
+ D&2s(1-s)&4s(1-s^3)/(1+2s)&3s(1-s^2)/(1+3s).
+\end{array}
+\end{equation}
+The infinite sum \(S\) is preserved. Section~\ref{identities} proves this and gives the corresponding classical references. Let \(S_{k,N}\) be the partial sum after \(k\) steps and define
+\begin{equation}\label{gain}
+ E_{k,N}=\left|\frac1{S_{k,N}}-\frac1S\right|,\qquad
+ G_{k,N}=\left(\frac{E_{k,mN}}{E_{k+1,N}}\right)^{1/N},\qquad
+ A_N=\frac{M_{mN}}{M_N}.
+\end{equation}
+An error is used only for nonzero partial sums. In particular \(a=0\) poses no problem in \eqref{gain}, since \(S_{0,1}\) does not occur in any gain. A common scaling of \(a,b\) cancels in \(G\). Special triples yield \(S=1/\pi\), but the comparison itself requires no evaluation of \(S\).
+
+\begin{theorem}\label{main}
+Let \(k\ge0\) and \(N\ge1\) be integers. Suppose the starting pair belongs to
+\begin{equation}\label{region}
+ 0<x\le1/9,\qquad
+ \ell_r(x)\le w\le W(x):=\frac13-\frac x2,\qquad
+ \ell_2(x)=\ell_4(x)=x,\quad \ell_3(x)=0.
+\end{equation}
+Then \(G_{k,N}\) is strictly increasing in each index. With \(d_k=v_k^m/v_{k+1}\),
+\begin{equation}\label{limits}
+ \lim_{k\to\infty}G_{k,N}=A_N^{1/N},\qquad
+ \lim_{N\to\infty}G_{k,N}=B^{m-1}d_k .
+\end{equation}
+For each fixed starting pair the sharp comparison is
+\[
+ C^N E_{k+1,N}\le E_{k,mN}<B^{(m-1)N} E_{k+1,N},
+ \qquad C=E_{0,m}/E_{1,1}.
+\]
+Equality on the left holds exactly at \((k,N)=(0,1)\).
+\end{theorem}
+
+\begin{theorem}\label{corner}
+For \(0<x\le1/9\), the first gain \(C_r(x,w)=G_{0,1}\) has a unique minimizing weight \(\omega_r(x)\) over all \(w\ge0\). These weights increase strictly with \(x\) and satisfy
+\begin{equation}\label{ordered}
+    3x<\omega_3(x)<5x<\omega_4(x)<\sqrt{5x(1+x)}<\omega_2(x).
+\end{equation}
+If the upper limit on \(x\) in \eqref{region} is reduced to any \(0<X\le1/9\), the unique minimizer over that region is
+\begin{equation}\label{clipped}
+                \bigl(X,\min\{\omega_r(X),W(X)\}\bigr).
+\end{equation}
+Each \(\omega_r\) crosses \(W\) once, at \(x=\tau_r\). The three pairs coincide if and only if \(X\ge\tau_3\), where
+\[
+                      0.077321922945<\tau_3<0.077321922946.
+\]
+
+In particular, at \(X=1/9\) the common minimizing pair is
+\[
+                 (x,w)=(1/9,5/18).
+\]
+The minimum \(C_{*,r}\) lies strictly between the entries in the corresponding row.
+\begin{center}
+\begin{tabular}{@{}crr@{}}
+\toprule
+\(r\)&Lower endpoint&Upper endpoint\\
+\midrule
+2&23.656616493089645&23.656616493089646\\
+3&1976.307604772334477&1976.307604772334478\\
+4&88.472385948642275&88.472385948642276\\
+\bottomrule
+\end{tabular}
+\end{center}
+\end{theorem}
+Theorem~\ref{main} is analytic. Theorem~\ref{corner} uses the exact sign checks in Section~\ref{extrema}. The unrestricted weights in \eqref{ordered} concern \(G_{0,1}\) alone. The full comparison in both indices is asserted on \eqref{region}.
+
+\section{Classical identities and the error factors}\label{identities}
+Let \(\mathcal P\) be the multiset \(\{1/r,1/2,1-1/r\}\). Since \(M_{n+1}/M_n=B\bigl(\prod_{p\in\mathcal P}(n+p)\bigr)/(n+1)^3\), Clausen's identity and Gauss's quadratic transformation \cite[16.12.2, 15.8.18]{dlmf} give
+\[
+ F(x)=\sum_{n\ge0}M_nv^n
+ =\hyp32(1/r,1/2,1-1/r;1,1;z)
+ =\hyp21(1/r,1-1/r;1;x)^2 .
+\]
+Here the intermediate square has upper parameters \(1/(2r)\) and \(1/2-1/(2r)\) and argument \(z\). Thus \(S=aF(x)+bx(1-x)F'(x)\).
+In the variable \(s\) one has
+\[
+ x=1-\left(\frac{1-s}{1+(r-1)s}\right)^m,\qquad F(x)=J F(u).
+\]
+The second equality follows by squaring Landen's identity \cite[15.8.21]{dlmf}, Ramanujan's cubic transformation \cite[15.8.33]{dlmf}, or the signature-four transformation \cite[Theorem~9.4]{bbg}, respectively. Differentiating and using \(Jx(1-x)\dd u/\dd x=m u(1-u)\) gives \eqref{map} and preservation of \(S\).
+
+At a given level suppress \(k\), and denote transformed quantities by a superscript \(+\) when needed. Put \(R_n=S-S_n,\ H_n=R_n/T_n\) for \(n\ge1\). Comparing first omitted terms and using \(E_{k,n}=|R_n/(S S_n)|\) gives
+\begin{align}
+ G_{k,N}^{N}&=A_N d^N K_N,\quad d=v^m/v_+,\quad
+ K_N=L_N\frac{H_{mN}}{H_N^+}V_N,\label{factor}\\
+ L_N&=\frac{w+mN\lambda}{P+mN\lambda_+},\qquad
+ V_N=\frac{S_N^+}{S_{mN}}.\label{LV}
+\end{align}
+These formulas also hold in the signed cases below because the partial sums used there and the normalized tails are positive and \(v^m/v_+>0\).
+
+\begin{lemma}\label{tails}
+For positive \(x\), \(r_n=T_{n+1}/T_n\) increases strictly to \(z\) for \(n\ge1\), and \(H_n\) increases to \(1/(1-z)\). Moreover
+\[
+ 1<H_n<\frac1{1-z},\qquad
+ \frac{H_n}{H_{n+1}}\ge1-\frac{3z}{2(n+1)},\qquad
+ r_1\le\frac{27}{32}z,\quad r_2\le\frac{125}{144}z .
+\]
+\end{lemma}
+\begin{proof}
+For \(h=w/\lambda\) the ratio and its logarithmic derivative after division by \(z\) are
+\begin{align*}
+ \frac{r_n}z&=\frac{n+1+h}{n+h}\prod_{p\in\mathcal P}\frac{n+p}{n+1},\\
+ \frac{\dd}{\dd n}\log(r_n/z)
+ &=\sum_{p\in\mathcal P}\frac1{n+p}-\frac3{n+1}-\frac1{(n+h)(n+1+h)}
+ \ge\frac3{n+1/2}-\frac3{n+1}-\frac1{n(n+1)} .
+\end{align*}
+Convexity gives the inequality, and the right side is positive for \(n>1\). The largest first two ratios occur at \(h=0,\ r=2\) by the arithmetic-geometric mean inequality. Compare the products in \(H_n=1+r_n+r_nr_{n+1}+\cdots\) with powers of \(z\) to get monotonicity and the limit. Finally \(H_n/H_{n+1}=r_n+1/H_{n+1}\ge r_n+1-z\), and \(r_n/z\ge1-3/[2(n+1)]\) by the product formula.
+\end{proof}
+
+\begin{lemma}\label{factorial}
+Set \(A_0=1,\ h_j=A_{j+1}/A_j\). Then \(h_j\) increases strictly to \(B^{m-1}\), and for \(N\ge1\)
+\[
+ A_N\ge A_1^N,\qquad
+ \frac{h_N^N}{A_N}\ge\frac{h_1}{h_0}
+ =\begin{cases}
+ 42875/19683&r=2,\\
+ 187187/50000&r=3,\\
+ 143/63&r=4 .
+ \end{cases}
+\]
+\end{lemma}
+\begin{proof}
+Write \(f(y)=B\prod_{p\in\mathcal P}[(y+p)/(y+1)]\). Then
+\(h_j=\prod_{i=0}^{m-1}f(mj+i)/f(j)\), where the denominator occurs once.
+For real \(j\ge1\), the contribution of \(p\) to \((\log h_j)'\), divided by \(1-p\), is
+\[
+ \frac1m\sum_{i=0}^{m-1}
+ \frac1{(j+(i+p)/m)(j+(i+1)/m)}-\frac1{(j+p)(j+1)} .
+\]
+By convexity in \(i\) the average is at least the summand at \(i=(m-1)/2\). Its denominator is smaller than \((j+p)(j+1)\), since the difference of the latter and the former is
+\[
+ \frac{m-1}{m}\left(pj+\frac{(2m+1)p}{2m}-\frac{m+1}{4m}\right)>0
+\]
+for \(p\ge1/4,\ j\ge1\). Direct calculation gives the three displayed initial ratios. The limit follows from \(f(y)\to B\), and \(\prod_{j=0}^{N-1}(h_N/h_j)\ge h_1/h_0\).
+\end{proof}
+
+
+\section{Uniform comparison on the positive regions}
+We first bound the change of argument. Throughout \eqref{region},
+\begin{equation}\label{simple}
+ 0<u<x^2/14\le x/126,\qquad w<P\le w+x .
+\end{equation}
+Indeed \(s=x/[(1+(r-1)t)(1+t+\cdots+t^{m-1})]\).
+For the two quadratic cases \(s\le x/(1+\sqrt{1-x})^2\), and in the cubic case \(s<x/8\). For \(r=4\) we also have \(s<x/7\). In \eqref{JD} we have \(J-1\le x\) and \(D\le2x/3\), by these bounds and \(s<1/32\). Since \(w\le1/3\), this proves \eqref{simple}. Now \(w_+=P/m\le2/9\), and for \(m=2\) we have \(w_+>x/2>u\). Thus \eqref{region} is invariant.
+
+Direct substitution gives
+\begin{equation}\label{d}
+ d=\begin{cases}
+ t^3[(1+t)/2]^6&r=2,\\
+ t^8[(1+t+t^2)/3]^2[(1+2t)/3]^6&r=3,\\
+ t^3[(1+t)/2][(1+3t)/4]^4&r=4 .
+ \end{cases}
+\end{equation}
+In particular \(d\ge(1-x)^6\), by bounding each average below by its smallest entry. In both quadratic cases
+\begin{equation}\label{d2}
+ d\le (1-x)^3(1+x^2/4)\le1-3x+13x^2/4 .
+\end{equation}
+For \(r=2\) divide by \((1-x)^3\) to get \([1+x^2/(4t(1+t)^2)]^3\le(1+x^2/14)^3\le1+x^2/4\). For \(r=4\), \((1+3t)/4\le[(1+t)/2]^{3/2}\) gives the same bound. For \(r=3\), concavity gives \(t+t^2\le2-x\) and \(t\le1-x/3\), whence
+\begin{equation}\label{d3}
+ \log d\le \tfrac83\log(1-x)-2x .
+\end{equation}
+
+\begin{lemma}\label{LVpos}
+Under \eqref{region} we have
+\begin{align}
+ \frac{1-2x}{1+x/2}<L_N&\le1-\frac{5x}3,&
+ (L_{N+1}/L_N)^N&\ge41/42,\label{lp}\\
+ 1<V_N&\le 1+\tfrac32x z^{2N-2},&
+ V_N^N&<6/5 .\label{vp}
+\end{align}
+Consequently \(L_NV_N<1\). When \(m=2\) the one-term bounds improve to
+\begin{equation}\label{one}
+ L_1\le1-19x/10,\qquad V_1\le1+7x/6 .
+\end{equation}
+\end{lemma}
+\begin{proof}
+Equation~\eqref{simple} gives the lower bound on \(L_N\) and
+\[
+ L_N\le 1-\frac{2mN(x-u)}{w+mN}
+ \le1-\frac{12}7\frac{125}{126}x .
+\]
+With \(p=w/(m\lambda)\), \(q=P/(m\lambda_+)\), we have
+\[
+ p-q\le\frac{2wx}{m\lambda}\le\frac1{21},\qquad
+ \frac{L_{N+1}}{L_N}=1-\frac{p-q}{(N+p)(N+1+q)} .
+\]
+For \(p\le q\) this ratio is at least one. Otherwise Bernoulli's inequality gives the second assertion of \eqref{lp}.
+
+The tails satisfy
+\[
+ \frac{R_{mN}}{R_N^+}>
+ [27(1-x)^6]^N\frac{1-2x}{1+x/2}(1-4u)>1
+\]
+by Lemmas~\ref{tails} and~\ref{factorial}. Thus \(S_N^+>S_{mN}\). For the upper bound use \(V_N-1\le R_{mN}/S_{mN}\).
+For \(m=2\), \(T_1/T_0\le(1-x)^2/2\) follows from \(w\ge x\). Put \(y=1-x\). Using \(S_{2N}\ge T_0+T_1\) and Lemma~\ref{tails},
+\[
+ V_N-1\le\frac{y^2}{2+y^2}\frac{27}{32}\frac{z^{2N-1}}{1-z}.
+\]
+After division by \(xz^{2N-2}\), the right side is proportional to
+\(y^3/[(2+y^2)(2y-1)^2]\), decreasing on \([8/9,1]\). Its maximum is \(7776/5537<3/2\).
+For \(m=3\), use \(S_{3N}\ge T_1+T_2\) and \(r_1\le27z/32\) to obtain
+\[
+ V_N-1\le\frac{27z/32}{1+27z/32}\frac{z^{3N-2}}{1-z}
+ \le \frac{72}{49}xz^{3N-3}.
+\]
+Indeed \(z^2/x=16x(1-x)^2\) increases and \((1+27z/32)(1-z)\) decreases, so the coefficient is largest at \(1/9\). Since \(Nz^{2N-2}\le1\), \eqref{vp} follows from \(\exp(1/6)<6/5\).
+
+For \eqref{one}, \(L_1\) increases with \(w\) since \(\lambda J<\lambda_+\). At \(w=W(x)\), \(P=1/3-u\) in signature four and \(P=(1+s)^2/3-2s^2\ge1/3\) in signature two. Thus
+\[
+ L_1\le\frac{7/3-9x/2}{7/3-5u}<1-19x/10 .
+\]
+The ratio \(V_1=P/[w+c x(1-x)(w+\lambda)]\), \(c=2(r-1)/r^2\), decreases with \(w\). Indeed \(D/J>cx(1-x)\) by \eqref{JD} or by \((\dd/\dd x)\log J>c\).
+At \(w=x\) we have
+\[
+ V_1=\begin{cases}
+ (3+5s+s^2-s^3)/(3-2x+x^2)&r=2,\\
+ (11+30s-9s^2)/(11-6x+3x^2)&r=4 .
+ \end{cases}
+\]
+For \(r=2\), use \(x=4s/(1+s)^2\) and \(0<s<1/32\) to obtain
+\[
+ \frac{5s+s^2-s^3}{x}
+ =\frac{(1+s)^2(5+s-s^2)}4
+ =\frac{5+11s+6s^2-s^3-s^4}4
+ <1.34 .
+\]
+Indeed the factored expression is below \((33/32)^2(5+1/32)/4\), while
+\((1+7x/6)(3-2x+x^2)>3+1.35x\). For \(r=4\) use \(s<x/7\) and multiply out.
+\end{proof}
+
+\subsection{Increasing the transformation count}
+Normalize by the factorial ratio and write \(B_{k,N}=G_{k,N}/A_N^{1/N}=d K_N^{1/N}\).
+We claim
+\begin{equation}\label{strip}
+                     1-9x<B_{k,N}<1-x/10 .
+\end{equation}
+For the lower bound take \(V_N>1\), \(H_{mN}/H_N^+>1-4u\) and \eqref{lp}. This gives
+\[
+ B_{k,N}>(1-x)^6(1-2x)(1-x/2)(1-4u)>1-9x .
+\]
+For the upper bound \(K_N<(1-z)^{-1}=(1-2x)^{-2}\).
+In the cubic case \eqref{d3} gives, for every \(N\),
+\[
+ \log B_{k,N}\le-\frac23x+\left(\frac{36}7-\frac43\right)x^2<-x/5 .
+\]
+Here \(-2\log(1-2x)\le4x+4x^2/(1-2x)\). In the quadratic cases \(N\ge2\) gives \(B_{k,N}\le d/(1-2x)<1-x/10\) by \eqref{d2}.
+For \(m=2,\ N=1\), use \(H_2=1+r_2H_3\le(1-7x/15)/(1-z)\), since \(19z/144\ge7x/15\). Equations~\eqref{one} and \eqref{d2} imply
+\begin{align*}
+ (1-z)B_{k,1}
+ &\le (1-3x+13x^2/4)(1-19x/10)(1+7x/6)(1-7x/15)\\
+ &\le (1-3x+13x^2/4)(1-6x/5-7x^2/4)\\
+ &\le1-4.2x+5.1x^2+1.35x^3<(1-x/10)(1-2x)^2 ,
+\end{align*}
+where \(0.7x+1.75x^2<0.1\). This proves \eqref{strip}. Since \(9u<x/10\), we have \(B_{k,N}<1-x/10<1-9u<B_{k+1,N}\).
+The first limit in \eqref{limits} follows from \(x_k\to0\).
+
+\subsection{Increasing the retained length}
+For later use record the exact identity
+\begin{equation}\label{inc}
+ \left(\frac{G_{k,N+1}}{G_{k,N}}\right)^{N(N+1)}
+ =\frac{h_N^N}{A_NK_N}\left(\frac{K_{N+1}}{K_N}\right)^N .
+\end{equation}
+The factors \(d\) cancel. Here \(K_N<81/49\), \(H_{mN}\) increases, and
+\[
+ (H_N^+/H_{N+1}^+)^N\ge 1-3z_+/2>99/100
+\]
+by Lemma~\ref{tails} and \eqref{simple}. Lemmas~\ref{factorial} and~\ref{LVpos} therefore bound the right side of \eqref{inc} from below by
+\[
+ \frac{21}{10}\frac{49}{81}\frac{41}{42}\frac{99}{100}\frac56
+ =\frac{22099}{21600}>1.
+\]
+Now \(A_N^{1/N}\to B^{m-1}\) by Lemma~\ref{factorial}, and \(K_N\) is bounded above and away from zero for fixed \(k\). This proves \eqref{limits}. The minimum and the supremum follow by monotonicity, taking first \(k\) and then \(N\) to infinity for the latter. This proves Theorem~\ref{main}. \hfill\(\square\)
+
+Stirling's formula gives \(A_N\sim m^{-3/2}B^{(m-1)N}\). Since \(1-z=\lambda^2\), the limits of \(L_N,H_{mN}/H_N^+,V_N\) give the more precise relation
+\[
+ \frac{E_{k,mN}}{E_{k+1,N}}\sim
+ \frac{\lambda_+}{m^{3/2}\lambda}(B^{m-1}d_k)^N
+ \qquad(N\to\infty,\ k\text{ fixed}).
+\]
+\begin{cor}
+For a fixed starting pair and \(j\ge1\) steps, the optimal lower and upper bases for \(E_{k,m^jN}/E_{k+j,N}\) raised to \(1/N\) under \eqref{region} are \(E_{0,m^j}/E_{j,1}\) and \(B^{m^j-1}\).
+\end{cor}
+\begin{proof}
+With \(q_i=m^{j-1-i}\), telescoping gives
+\[
+ \left(\frac{E_{k,m^jN}}{E_{k+j,N}}\right)^{1/N}
+ =\prod_{i=0}^{j-1}G_{k+i,q_iN}^{\,q_i}.
+\]
+Apply Theorem~\ref{main} to each factor and use \((m-1)\sum_i q_i=m^j-1\).
+\end{proof}
+
+
+\section{Why the three minima coincide}\label{extrema}
+
+There are two separate effects. First, along any fixed relative position between the allowed lower and upper weights, \(C_r\) decreases with \(x\). This puts the minimum at the largest allowed \(x\). Second, at fixed \(x\), the gain decreases and then increases as a function of \(w\). The three turning points are distinct. Once all three lie beyond the allowed weights, the same endpoint minimizes \(C_r\) in all three signatures.
+
+\begin{figure}[ht]
+\centering
+\includegraphics[width=.96\linewidth]{weights.pdf}
+\caption{Minimizing weights as the cutoff \(X\) varies. The three curves encounter \(W(X)=1/3-X/2\) in the order \(2,4,3\). At \(X=1/20\) only the quadratic cases agree. At \(X=1/9\) all three agree.}\label{fig:weights}
+\end{figure}
+
+\subsection{The two competing factors}
+Use \(s\) as coordinate and write \(x=1-[(1-s)/(1+(r-1)s)]^m\). Primes in this section denote differentiation with respect to \(s\). Put \(l=1-2u,\ Z=4u(1-u)\). At the starting level write
+\[
+  Y=S_m/b=\alpha w+\beta,\quad P=Jw+D,\quad
+  c=2(r-1)/r^2,\quad f=cx(1-x).
+\]
+Here \(\alpha=1+f+g,\ \beta=(f+2g)\lambda\), with \(g=0\) for \(m=2\) and \(g=540[x(1-x)/27]^2\) for \(m=3\). Define
+\[
+ I=J-\alpha,\quad y=\beta/\alpha,\quad p=D/J,\quad
+ e=(D-\beta)/I,\quad \delta=p-y .
+\]
+Thus \(P-Y=I(w+e)\). On the transformed side put
+\[
+ g_n=M_n(Z/B)^n,\quad T=J\sum_{n\ge1}g_n,\quad
+ \mu=\frac{\sum_{n\ge1}n g_n}{\sum_{n\ge1}g_n},\quad
+ j=ml/J,\quad q=p+j\mu .
+\]
+The transformed remainder \(R_1^+/b=T(w+q)\) is affine in \(w\). Since \(R_m/b=I(w+e)+T(w+q)\), we have
+\begin{equation}\label{competition}
+ C_r=\frac{J}{\alpha}\frac{w+p}{w+y}
+       \left(1+\frac{I(w+e)}{T(w+q)}\right).
+\end{equation}
+All ensuing rational sign claims are collected in the certificate below. Successive weights \(g_n\) have ratio less than \(Z\). Thus the probability of \(n>k\) is at most \(Z^k\), by shifting the sum by \(k\). Consequently
+\[
+ 1\le\mu\le1/l^2,\quad q_0:=p+j\le q\le q_1:=p+j/l^2,\quad
+ T\le T_{\max}:=Jc u(1-u)/l^2 .
+\]
+We have \(I>0,\ \delta>0,\ q_0>e\), and \(e-p=\alpha\delta/I>0\). The partial sum ratio in \eqref{competition} decreases with \(w\), while the tail ratio increases. Their logarithmic derivatives give
+\begin{align}
+ \partial_w\log C_r&=\frac{\delta}{(w+p)(w+y)}(\mathcal R-1),\label{competition2}\\
+ \mathcal R&=\frac{I(q-e)(w+p)(w+y)}
+ {\delta(w+q)\{I(w+e)+T(w+q)\}} .\label{balance}
+\end{align}
+The ratio \(\mathcal R\) increases strictly with \(w\). Indeed it is a positive constant times
+\((w+p)/(w+q)\) times \((w+y)/(w+(Ie+Tq)/(I+T))\), and \(y<p<e<q\). This proves that the two effects can balance at most once.
+
+\subsection{Location and order of the turning points}
+For the sign tests define
+\begin{align*}
+ F_-(w)&=\delta(w+q_1)(w+e)-(q_1-e)(w+p)(w+y),\\
+ F_+(w)&=(q_0-e)(w+p)(w+y)-\delta(w+q_0)
+      \bigl(w+e+(T_{\max}/I)(w+q_1)\bigr).
+\end{align*}
+If \(F_->0\) then \(\mathcal R<1\), and if \(F_+>0\) then \(\mathcal R>1\). Indeed the factor \((q-e)/(w+q)\) increases with \(q\), and we can bound \(T(w+q)\) separately between zero and \(T_{\max}(w+q_1)\).
+
+Let \(h=5x\) for \(r=2,4\) and \(h=3x\) for \(r=3\). The checks give \(F_-(h)>0\) and
+\[
+ \lim_{w\to\infty}\mathcal R=\frac{I(q-e)}{(I+T)\delta}
+ \ge\frac{I(q_0-e)}{(I+T_{\max})\delta}>1.
+\]
+There is exactly one root \(\omega_r(x)>h\) of \(\mathcal R=1\), and \eqref{competition2} gives the strict minimum. For \(r=3\) we also have \(F_+(5x)>0\).
+
+To separate the quadratic cases set \(v_*=\sqrt{5x(1+x)}>6x\). Write \(F_-(w)\) for \(r=2\) or \(F_+(w)\) for \(r=4\) as \(a_0+a_1w+a_2w^2\), and set \(A=a_0+a_2v_*^2\). In signature two the checks give \(a_1>0,\ A+6xa_1>0\). In signature four they give \(A>0,\ A^2-v_*^2a_1^2>0\). In both cases \(A+a_1v_*>0\), proving \eqref{ordered}.
+
+\subsection{How the unconstrained weights move}
+We show \(\partial_s\log\mathcal R<0\) at every fixed \(w\ge h\). In particular the root \(\omega_r\) moves strictly upward, by implicit differentiation. All derivatives here are taken before using the bound \(w\ge h\).
+Differentiating the mean gives
+\[
+ 0\le\mu'=\frac{Z'}Z\operatorname{Var}(n)
+ \le\frac{Z'}Z\sum_{k\ge0} k^2 Z^k=\frac{Z'(1+Z)}{l^6}.
+\]
+Indeed the probability at \(n=k+1\) is at most \(Z^k\), and the variance is at most the second moment about \(1\). Since \(j'<0\), we obtain
+\[
+ L:=p'+j'/l^2\le q'\le U:=p'+j'+jZ'(1+Z)/l^6 .
+\]
+The certificate gives \(L<0,\ U-e'>0,\ y',p'>0,\ e'<0\). Put
+\begin{align*}
+ M&=\frac{L}{h+q_0},\qquad
+ H_1=\frac{I'}I+\frac{e'}{h+e},\qquad H_2=\frac{Z'}Z+M,\\
+ B_*&=\frac{I'}I-\frac{\delta'}{\delta}
+    +\frac{y'}{h+y}+\frac{p'}{h+p}-M+\frac{U-e'}{q_0-e}.
+\end{align*}
+We have \(q'/(w+q)\ge M\) and \(T'/T=J'/J+\mu Z'/Z\ge Z'/Z\). The logarithmic derivative of \(I(w+e)+T(w+q)\) is a weighted mean of those of its two summands, hence at least \(\min(H_1,H_2)\). By \eqref{balance} we get \(\partial_s\log\mathcal R\le B_*-\min(H_1,H_2)<0\), the last two signs being certified below.
+
+\subsection{Why the largest argument wins}
+In this subsection \(t\) denotes a new interpolation parameter. For fixed \(t\in[0,\infty)\) take \(w=(\ell_r(x)+t W(x))/(1+t)\). The upper edge is the case \(t=\infty\). With \(V=P/Y,\ Q=(P-Y)/[cu(1-u)(P+ml)]\) and \(H=R_1^+/T_1^+\), we have
+\[
+                   C_r=V(1+Q/H),\qquad 1<H<1/l^2 .
+\]
+Here \(T_1^+\) denotes the first omitted transformed term from \eqref{defs}. To clear denominators set
+\begin{align*}
+ P_t&=(1+t)P,\quad Y_t=(1+t)Y,\quad N_t=P_t+ml(1+t),\\
+ B_t&=cu(1-u)N_t,\quad A_t=P_t(P_t-Y_t),\quad D_t=Y_tB_t.
+\end{align*}
+Then \(V=P_t/Y_t,\ VQ=A_t/D_t\). The following three polynomials in \(t\) have strictly positive coefficients, including their leading coefficients.
+\begin{align*}
+ \mathcal A&=(Zl)'N_t-Zl N_t',\\
+ \mathcal B&=P_t'Y_t-P_tY_t',\\
+ \mathcal D&=A_tD_t'-A_t'D_t-\mathcal B B_t^2/l^2 .
+\end{align*}
+The first sign gives \((Zl/N_t)'>0\). In \(H\) the summand with index \(n\ge1\) is a positive constant times
+\[
+ Z^{n-1}\left(1+\frac{(n-1)ml(1+t)}{N_t}\right).
+\]
+Since \(Z'>0\), the summands are nondecreasing and \(H'\ge0\). The other two signs give \(V'>0\) and \((VQ)'+V'/l^2<0\). Thus
+\[
+             H C_r'\le H V'+(VQ)' \le V'/l^2+(VQ)'<0 .
+\]
+The same proof on the upper edge uses the leading coefficients after dividing the three polynomials by \(t,t^2,t^4\), respectively. Each point with \(x<X\) therefore admits a strictly smaller gain at \(X\) with the same relative position in the weight interval. Minimizing there proves \eqref{clipped}, since \(\omega_r(X)>\ell_r(X)\).
+
+\subsection{Exact sign certificate}
+We give the full list of tests. The right endpoints \(s_b\) for signatures \(2,3,4\) are \(0.030,0.014,0.015\), respectively. Substitution gives \(x(s_b)>1/9\). Each row lists expressions positive on \(0<s\le s_b\). The last three entries give the largest numerator or denominator degree after cancellation in that row.
+\begin{center}
+\begin{tabular}{@{}lrrr@{}}
+\toprule
+Expressions&\(r=2\)&\(r=3\)&\(r=4\)\\
+\midrule
+\(I,\ \delta,\ q_0-e,\ I(q_0-e)/(I+T_{\max})-\delta,\ F_-(h)\)&16&37&17\\
+Separation tests below&16&43&42\\
+\(-L,\ U-e',\ y',\ p',\ -e',\ H_1-B_*,\ H_2-B_*\)&32&70&32\\
+Coefficients of \(\mathcal A\) in \(t\) (degree 1)&7&13&9\\
+Coefficients of \(\mathcal B\) in \(t\) (degree 2)&8&19&9\\
+Coefficients of \(\mathcal D\) in \(t\) (degree 4)&25&52&27\\
+\bottomrule
+\end{tabular}
+\end{center}
+The separation tests are \(a_1,\ A+6xa_1\) for \(r=2\), \(F_+(5x)\) for \(r=3\), and \(A,\ A^2-v_*^2a_1^2\) for \(r=4\). The total is \(24+23+24=71\) rational functions. For each one, reduce to \(P_0/Q_0\) over \(\mathbb Q\), choosing the common sign so that \(Q_0(s_b)>0\). For both polynomials \(f=P_0,Q_0\) of their respective degrees \(d\), expand
+\[
+       (1+z)^d f\left(\frac{s_b z}{1+z}\right)
+       =\sum_{i=0}^d [s^i]f\, s_b^i z^i(1+z)^{d-i}.
+\]
+The exact check in \texttt{extremum.py} gives nonnegative coefficients and a positive leading coefficient in every case. This proves positivity for \(z>0\) and at \(s=s_b\).
+
+\subsection{The three cutoffs}
+Because each \(\omega_r\) increases strictly and \(W\) decreases strictly, there can be at most one crossing for each signature. The following entries give lower endpoints of open intervals of width \(10^{-12}\).
+\begin{center}
+\begin{tabular}{@{}crr@{}}
+\toprule
+\(r\)& Crossing \(\tau_r\)& Unrestricted weight \(\omega_r(1/9)\)\\
+\midrule
+2&0.015421381465&1.029833327663\\
+4&0.023046465356&0.771976057180\\
+3&0.077321922945&0.418374305934\\
+\bottomrule
+\end{tabular}
+\end{center}
+For the \(\tau_r\) column \(\mathcal R(x,W(x))-1\) is positive at the left endpoint and negative at the right. For the \(\omega_r(1/9)\) column, \(\mathcal R(1/9,w)-1\) is negative at the left endpoint and positive at the right. To check these signs, \texttt{cutoffs.py} sums the zeroth and first moments of \(g_n\) through \(n=24\), using outward rounding with 512 fractional bits. The two remainders are bounded above by \(g_{25}/(1-Z)\) and \(g_{25}(25+Z/(1-Z))/(1-Z)\), respectively, by the ratio bound. This proves existence as well as the enclosures.
+
+By \eqref{ordered} and \eqref{clipped}, the three constrained minimizing pairs agree precisely when \(X\ge\tau_3\). At \(X=1/20\), for example, both quadratic weights equal \(37/120\), while the same interval check gives \(0.192270997788<\omega_3(1/20)<0.192270997789\). At \(X=1/9\) all three weights equal \(W(1/9)=5/18\). Section~\ref{numbers} gives the enclosures for the minimum gains. This proves Theorem~\ref{corner}. \hfill\(\square\)
+
+
+\section{A boundary for the quadratic transformations}\label{small}
+At a small positive argument, changing the constant term can reverse the first comparison. The cubic case behaves differently. The following result concerns \(N=1\) and imposes no upper bound on \(w\).
+
+\begin{theorem}\label{boundary}
+For all sufficiently small \(x>0\), the equation \(G_{0,1}=G_{1,1}\) has exactly one solution \(w\ge0\) in each quadratic signature. It is \(w=x\rho_r(x)\), with
+\begin{align*}
+ \rho_2(x)&=53/128-(3209/131072)x+O(x^2),\\
+ \rho_4(x)&=15/64-(915/32768)x+O(x^2).
+\end{align*}
+Below this value of \(w\), \(G_{0,1}>G_{1,1}\), and above it \(G_{0,1}<G_{1,1}\). For \(r=3\), \(G_{0,1}<G_{1,1}\) for all \(w\ge0\) simultaneously when \(x\) is sufficiently small.
+\end{theorem}
+\begin{proof}
+Write \(G_{0,1}/A_1=UV\) with \(U=R_m/(A_1R_1^+)\) and \(V=P/(S_m/b)\). Both tails, after division by \(b x^m(1+w)\), are analytic near \(x=0\) in \(x\) and \(y=w/(1+w)\), including \(y=1\). Their leading terms are positive multiples of \((m+w)/(1+w)\). This follows from \eqref{defs} and \(u\sim x^m/(rm)^m\). Consequently \(U(0,w)=1\), and division of the first two terms in each tail gives the uniform expansion
+\[
+ U=1-\gamma_r(w)x+O(x^2),\qquad
+ \gamma_r(w)=
+ \begin{cases}
+ 32(w+3)/[27(w+2)]&r=2,\\
+ 39(w+4)/[16(w+3)]&r=3,\\
+ 4(w+3)/[3(w+2)]&r=4.
+ \end{cases}
+\]
+Since \(b(P-S_m/b)=R_m-R_1^+\), \(S_m/b\ge w+c x(1-x)\lambda\) with \(c=2(r-1)/r^2\), we have uniformly
+\begin{equation}\label{vbound}
+ V=1+O\left(\frac{x^m(1+w)}{w+x}\right).
+\end{equation}
+At the next step \(u=O(x^m)\), \(w_+\) is bounded above and below by positive constant multiples of \(w+x\). The same estimates give \(G_{1,1}/A_1=1+O(x^m)\) uniformly. Every \(\gamma_r\) is bounded away from zero. For \(m=3\), \(x^3(1+w)/(w+x)\le x^2\) whenever \(0<x\le1\) and \(w\ge0\). Thus the linear term decides the sign uniformly in \(w\). For \(m=2\), it decides the same sign whenever \(w\ge Kx\), with \(K\) sufficiently large and \(x\) sufficiently small, by \eqref{vbound}.
+
+It remains to consider \(w=\rho x\) for \(0\le\rho\le K\). In the quadratic cases write \(U=1+u_1x+u_2x^2+O(x^3)\), \(V=1+v_1x+v_2x^2+O(x^3)\). The coefficients are
+\[
+\begin{array}{c|cc}
+ &r=2&r=4\\ \hline
+ u_1&-16/9&-2\\[2pt]
+ u_2&(512\rho+1825)/1728&(256\rho+1017)/768\\[2pt]
+ v_1&13/[4(2\rho+1)]&39/[4(8\rho+3)]\\[2pt]
+ v_2&\dfrac{52\rho^2-88\rho+125}{16(2\rho+1)^2}&
+ \dfrac{3(832\rho^2-1280\rho+1509)}{64(8\rho+3)^2}
+\end{array}
+\]
+To reproduce the table, set \(b=1\), form \(R_2=T_2+T_3+T_4+O(x^5)\), \(R_1^+=T_1^++T_2^++O(x^5)\), and divide after cancelling \(x^2\). In \(V=1+(R_2-R_1^+)/S_2\) cancel \(x\). In particular, \(R_1^+\) contributes at order \(x^2\), with coefficients \(1/16\) and \(3/256\), respectively. This term is essential for the thresholds. At the next level, \eqref{vbound} gives \(V(u,w_+)=1+O(x^3)\), hence
+\[
+ G_{1,1}/A_1=1-\gamma_r(0)x^2/(2r)^2+O(x^3).
+\]
+The difference \(D_0=(G_{0,1}-G_{1,1})/(A_1x)\) extends analytically to \(x=0\) on this compact range of \(\rho\). Indeed the partial sums in the two factors \(V\), divided by their respective \(b\)'s, vanish to first order with leading coefficients \(\rho+c\) and \((\rho+c)/m\). The table gives
+\[
+ D_0(0,\rho)=\begin{cases}
+ (53-128\rho)/[36(2\rho+1)]&r=2,\\
+ (15-64\rho)/[4(8\rho+3)]&r=4 .
+ \end{cases}
+\]
+Both derivatives in \(\rho\) are strictly negative on \([0,K]\), so this remains true for sufficiently small \(x\). At the respective zeros the values of \(\partial_x D_0\) are \(-3209/67392\) and \(-305/3328\). The implicit function theorem proves the stated expansions and the sign assertions.
+\end{proof}
+
+
+\section{Alternating series}\label{signed}
+Set \(x=-X<0,\ Z=|z|=4X(1+X)\le1\). Continue to use absolute errors in \eqref{gain}. The transformation identities extend across zero by real analyticity for \(Z<1\) on the intervals below. At \(Z=1\), Stirling's formula gives \(|T_n|=O(n^{-1/2})\), and the ratio formula of Lemma~\ref{tails} gives decreasing magnitudes for \(n\ge1\). Applying Abel's theorem separately to the constant and \(n\)-weighted series gives preservation of \(S\) at the endpoint.
+
+\begin{lemma}\label{altH}
+For \(n\ge1\), put \(q_n=|T_{n+1}/T_n|\). Then
+\[
+ 1-q_n<H_n<1,\qquad
+ 1<(1+Z)H_n\le1+Z-q_n\le1+\frac{3Z}{2(n+1)} .
+\]
+In particular \((H_{mN+m}/H_{mN})^N>\exp[-3Z/(2m)]\).
+\end{lemma}
+\begin{proof}
+The first assertion follows by alternating pairs. Put \(p_j=|T_{n+j}/T_n|\). Then
+\[
+ (1+Z)H_n-1=\sum_{j\ge0}(-1)^jp_j(Z-q_{n+j}).
+\]
+The magnitudes decrease to zero since \(q_n\) increases to \(Z\), giving the second assertion by the ratio formula of Lemma~\ref{tails}. Divide the lower bound at \(mN+m\) by the upper bound at \(mN\) and use \(1+y\le e^y\).
+\end{proof}
+
+\begin{theorem}\label{alternators}
+For every fixed \(N\ge1\) the following hold.
+\begin{enumerate}
+\item In either quadratic signature, assume \(0<X\le(\sqrt2-1)/2\) and \(3X/2\le w\le3/8\). The first step enters \eqref{region} and
+\[
+ G_{0,N}>A_N^{1/N}>G_{1,N}.
+\]
+Thereafter the gains increase strictly to \(A_N^{1/N}\). The unique minimum over \(k,N\) is \(G_{1,1}\).
+\item In the cubic signature assume \(0<X\le1/8,\ 2X\le w\le1/4\). This region is invariant. The gain decreases strictly in \(k\) to \(A_N^{1/N}\) and increases strictly in \(N\) at every level. Its infimum over \(k,N\) is 2800, unattained.
+\end{enumerate}
+\end{theorem}
+\begin{proof}
+\emph{Quadratic steps.}
+Write \(p=-s>0\). Then \(p<X/4\) for \(r=2\) and \(p<X/8\) for \(r=4\). Thus \(0<u=p^2<X/64\). By \eqref{JD},
+\[
+ w>P>(15/16)^2w-9X/16>X/2 .
+\]
+Indeed \(J\ge(15/16)^2\) and \(|D|<9X/16\) in both cases, using \(X<1/4\). It follows that \(u<w_+<3/16\). Also
+\[
+ S_{2N}/b\ge S_2/b=w-cX(1+X)(w+1+2X)>X/4,\qquad c=2(r-1)/r^2 ,
+\]
+by alternating pairs. The even tails are positive.
+
+By the arithmetic-geometric mean inequality applied to the averages in \eqref{d}, \(d\ge t^6=(1+X)^3\). Since \(P<w\), \(L_N>1+4NX/(w+2N)>1+3X/2\). As \(z_+<X/16\), Lemmas~\ref{tails} and~\ref{altH} give
+\[
+ \frac{R_{2N}}{A_N R_N^+}>
+ \frac{(1+X)^3(1+3X/2)(1-X/16)}{(1+2X)^2}>1 .
+\]
+For the last inequality multiply out and use \(X<1/4\). Thus \(V_N>1\) and \eqref{factor} gives the result by Theorem~\ref{main}.
+
+\emph{Cubic steps.}
+Now \(p=-s<X/9\), \(u=-Y=-p^3\), \(Y<X/46656\). Since
+\[
+ P=(1-2p)^2w-\frac{4p(1+p^3)}{1-2p},
+ \qquad 0<w-P<6p<2X/3,
+\]
+we have \(2Y<w_+<1/4\). All tails at indices \(3N\) and \(N\) at consecutive steps have matching signs. Using \(1+X=(1+p)^3/(1-2p)^3\), \eqref{d} gives
+\[
+ (1+X)^4<d=\frac{(1+p)^8(1-p+p^2)^2}{(1-2p)^{18}}<(1+X)^6 .
+\]
+For the lower bound use \((1+p)^2(1-2p)^3<1-p\). The bounds on \(P,Y\) give
+\[
+ 1+3X/2<L_N=1+\frac{w-P+6N(X-Y)}{P+3N(1+2Y)}<1+3X .
+\]
+Since \(d>1+Z\), Lemma~\ref{altH} yields \(|R_{3N}|>A_N|R_N^+|\).
+To bound the effect of reciprocation, observe that
+\[
+ \frac{|T_1|}a=\frac49 X(1+X)(1+\lambda/w)\le3/8,\qquad
+ \frac{|T_3|}a=\frac{33600}{27^3}X^3(1+X)^3(1+3\lambda/w)<5X^2 .
+\]
+All partial sums are at least \(5a/8\). As the tails have the same sign,
+\[
+ |V_N-1|\le\frac{|R_{3N}|}{S_{3N}}<8X^2 Z^{3N-3}
+ \le \tfrac18\,5^{1-N}.
+\]
+In particular \(|V_N-1|<X\) and \(L_NV_N>(1+3X/2)(1-X)\ge1+X/4\).
+We obtain
+\[
+ 1+X/4<B_{k,N}<(1+X)^{11}<1+25X .
+\]
+For the lower bound use \(d>1+Z\) when \(N=1\), and \(d/(1+2X)>1+X\) when \(N\ge2\). For the upper bound use \(K_N<(1+3X)(1+X)(1+Z_+)\), where \(Z_+=4Y(1+Y)<X/10000\) since \(Y<X/46656\) and \(X\le1/8\). The last inequality follows by convexity on \([0,1/8]\). Since \(25Y<X/4\), the gains decrease strictly to the stated limit.
+
+Finally \(K_N<8/5\), and \(w/(3\lambda)\le1/12\) gives \((L_{N+1}/L_N)^N\ge23/24\) as in \eqref{lp}. By Lemma~\ref{altH},
+\[
+ (H_{3N+3}/H_{3N})^N>e^{-9/32}>3/4,\qquad
+ (H_N^+/H_{N+1}^+)^N>e^{-3Z_+/2}>99/100.
+\]
+The bound on \(|V_N-1|\) and Bernoulli's inequality give \((V_{N+1}/V_N)^N\ge1-1/8-1/40=17/20\), since \(N5^{1-N}\le1\). Thus \eqref{inc} exceeds
+\(3(5/8)(23/24)(3/4)(99/100)(17/20)>1\).
+Lemma~\ref{factorial} now gives the infimum.
+\end{proof}
+
+
+\section{Twenty-five formulas for \texorpdfstring{\(1/\pi\)}{1/pi}}\label{examples}
+Use the numbering in Milla and Chen \cite[Table~1]{milla}, rows 12--36. The signature-four entries also occur in Chan and Cooper \cite[Table~4]{cc}. After removing a common positive factor, the terms have the form \(M_n(z/B)^n(n+\eta)\). The conversion is
+\[
+           \lambda=\sqrt{1-z},\qquad x=(1-\lambda)/2,\qquad w=\lambda\eta .
+\]
+\begin{cor}\label{tabulated}
+For all 25 entries \(G_{k,N}\) is strictly increasing in \(N\) at every level. For fixed \(N\), the dependence on \(k\) is as follows.
+\begin{center}
+\begin{tabular}{@{}clcl@{}}
+\toprule
+Rows&Argument&Signature&Dependence on \(k\)\\
+\midrule
+18--23, 30--32, 35--36&Positive&4, 3, 2&Strict increase\\
+12--17, 33--34&Negative&4, 2&One drop, then strict increase\\
+24--29&Negative&3&Strict decrease\\
+\bottomrule
+\end{tabular}
+\end{center}
+\end{cor}
+\begin{proof}
+\emph{Checking the regions.}
+Row 18 gives \(x=w=1/9\). Rows 19--23 have \(0<z\le1/9\), \(1/25<\eta\le1/8\), hence \(x<1/33<9/250<w\le1/8\). Rows 31, 32, 35 and 36 have \(0<z\le1/4\), \(1/9<\eta\le1/6\), hence \(x<1/14\) and \(\sqrt3/18<w\le1/6\). These ten entries satisfy \eqref{region}.
+
+Rows 12--17 and 34 have \(Z=|z|\le1/4\), \(X=-x<1/16\), \(2X<w<1/5\). Indeed row 12 has \(\eta=3/20\), rows 13--17 have \(Z<1/15,\ 1/20<\eta\le8/65\), and row 34 has \(Z=1/8,\ \eta=1/6\). Row 33 gives \(Z=1,\ w=\sqrt2/4\), within the quadratic range of Theorem~\ref{alternators}. For the cubic alternators, row 27 has \(X=1/8,\ w=1/4\). The other five rows have \(Z\le1/16,\ 1/20<\eta<1/6\), giving \(2X<w<1/4\). It remains to check row 30 and increase in \(N\) at level zero of the quadratic alternators.
+
+\emph{Row 30.}
+Here \(z=1/2,\ w=1/(6\sqrt2)\). Substitution gives \(11/625<s<1/50\) by cubing, \(u<1/125000\), \(w/3<w_+<1/10\), so the first step enters \eqref{region}. We have \(1/3<d<1/2\) from \(v=1/216,\ v_+=u(1-u)/27\), and \(z_+<1/10000\). With \(p=w/(3\lambda)=1/18,\ q=w_+/\lambda_+\),
+\[
+ 1/2<L_N=\frac{\lambda}{\lambda_+}\frac{N+p}{N+q}<3/4,\qquad
+ (L_{N+1}/L_N)^N\ge35/36 .
+\]
+Thus \(R_{3N}>R_N^+\), since \(A_N\ge2800^N\) and \(H_N^+<1/(1-z_+)\). Moreover \(T_3/T_0=33600\cdot19/216^3<1/14\) gives \(0<V_N-1<8^{1-N}/7\), hence \(V_N^N<6/5\). Now \(K_N<12/7\), \(B_{0,N}<6/7<B_{1,N}\) by \eqref{strip}, and \eqref{inc} exceeds \(3(7/12)(35/36)(99/100)(5/6)>1\).
+
+\emph{Rows 12--17 and 34.}
+We have \(|T_1|/a\le(17/32)(1/16+9/16)<1/3\). Thus \(V_N-1<\tfrac12\,4^{1-2N}\), giving \(V_N^N<8/7\). Also \(w-P<X\) by \eqref{JD} and \(w<1/5\). Hence \(L_N<1+3X<6/5\). Since \(w/(2\lambda)<1/10\), the ratio bound for \(L\) is \(19/20\) as in \eqref{lp}. It follows that \(K_N<(6/5)(9/8)\). Since \(-s<X/4\), we have \(u=s^2<X^2/16<1/4096\), giving \(z_+<4u<1/1024<1/1000\). Lemma~\ref{altH} gives \((H_{2N+2}/H_{2N})^N>e^{-3/16}>0.82\). The right side of \eqref{inc} exceeds
+\[
+ \frac{2.17}{(6/5)(9/8)}(0.95)(0.99)(0.82)(7/8)>1 .
+\]
+
+\emph{Row 33.}
+Here \(h=w/\lambda=1/4\). Direct division gives
+\[
+ |r_n|=1-\frac1{2(n+1)}+\frac{2n+1}{8(n+1)^3(4n+1)},\qquad
+ \frac12<H_n<\frac12+\frac1{4(n+1)}
+\]
+by Lemma~\ref{altH}. Equation~\eqref{map} gives \(0.047<-s<0.0471,\ 0.22<P<0.224,\ z_+<0.01\). Thus \(p=1/8,\ q=P/(2\lambda_+)>0.11,\ L_N<1.45\), and \((L_{N+1}/L_N)^N>0.99\). The transformed tail ratio in \eqref{inc} exceeds \(0.985\) after taking its \(N\)-th power. Direct summation gives
+\[
+ S_2/a=3/8,\qquad S_4/a=1855/4096,\qquad |T_4|/a=728875/2097152.
+\]
+For \(N=1\), \(V_1<1.7\), \(V_2/V_1\ge S_2/S_4>0.8\), \(H_4/H_2>6/7\) and \(K_1<1.45(7/12)1.7\). For \(N\ge2\), \(V_N<1+|T_4|(0.55)/S_4<1.5\), so \(K_N<1.45(0.55)1.5\). Both \((H_{2N+2}/H_{2N})^N\) and \((V_{N+1}/V_N)^N\) exceed \(e^{-1/4}>0.77\). For the latter use \(V_{N+1}/V_N\ge S_{2N}/S_{2N+2}\) and
+\[
+ \frac{S_{2N+2}}{S_{2N}}=1+\frac{|T_{2N}|(1-|r_{2N}|)}{S_{2N}}<1+\frac1{4N}.
+\]
+Thus in the two cases \eqref{inc} exceeds, respectively,
+\[
+ \frac{2.17(0.99)(0.985)(0.8)(6/7)}{1.45(7/12)1.7}>1,\qquad
+ \frac{2.17(0.99)(0.985)(0.77)^2}{1.45(0.55)1.5}>1 .
+\]
+This completes the finite checks.
+\end{proof}
+
+
+\section{Numerical enclosures}\label{numbers}
+The base \(C_{*,r}\) in Theorem~\ref{corner} applies to a whole region. For an individual series the first admissible comparison is often substantially better. For example, the following intervals enclose \(C=G_{0,1}\) for three positive entries of \cite[Table~1]{milla}.
+\begin{center}
+\begin{tabular}{@{}cccrr@{}}
+\toprule
+\(r\)&Row& \(z\)& Lower endpoint&Upper endpoint\\
+\midrule
+2&35&\(1/4\)&25.005212023760140&25.005212023760141\\
+3&31&\(2/27\)&2634.655875251651084&2634.655875251651085\\
+4&23&\(99^{-4}\)&104.999999457193579&104.999999457193580\\
+\bottomrule
+\end{tabular}
+\end{center}
+In particular the factor \(100^N\) is valid for Ramanujan's formula \cite[Eq.~(44)]{ram}, while \(105^N\) fails already for \(N=1\). The normalization giving \(S=1/\pi\) there is
+\[
+ x_0=\frac1{19602(9801+1820\sqrt{29})},\quad
+ a_0=\frac{2206\sqrt2}{9801},\quad b_0=\sqrt{58}.
+\]
+Since \(9801^2-29\cdot1820^2=1\), this gives \(v_0=396^{-4}\) and \(b_0\lambda_0=52780\sqrt2/9801\). As a check at greater depth, the errors satisfy
+\[
+ 2.31649<10^{1323}E_{6,2}<2.31650,\qquad
+ 2.20618<10^{1325}E_{7,1}<2.20619 .
+\]
+
+For completeness we give the certification procedure. At a positive starting pair, take \(b=1,\ a=w\) when computing a ratio. Lemma~\ref{tails} gives
+\[
+ \frac1{S_j+T_j/(1-z)}<\frac1S<\frac1{S_j+T_j}.
+\]
+Use \(j=128\) and evaluate \((1/S_m-1/S)/(1/a_+-1/S)\) by outward rounding on \(2^{-512}\mathbb Z\). To avoid amplifying rounding errors in the power \(v^n\), form \(U_n=M_nv^n\) from \(U_0=1\) using
+\[
+ U_n=U_{n-1}z\prod_{p\in\mathcal P}\frac{n-1+p}{n}.
+\]
+For the two small errors use the displayed Ramanujan normalization, the corresponding transformed series with \(j=2,1\) respectively, and 4800 fractional bits. The supplementary table reports the infimum for each of the 25 formulas. In the alternating cubic rows the value is an exact limit, never a finite minimum.
+
+\section*{Computational materials}
+The accompanying archive contains the source, verification scripts and \texttt{series.csv}. Install the dependencies in \texttt{requirements.txt} and run \texttt{python3 verify.py} to reproduce the sign checks, symbolic identities, crossing intervals and error bounds.
+
+\section*{Use of artificial intelligence}
+OpenAI ChatGPT assisted with the results, proofs, literature search, verification code and manuscript. Google Gemini reviewed earlier drafts, identified a missing boundary term and a polynomial coefficient error, and suggested related transformations and examples.
+
+\begin{thebibliography}{9}
+\bibitem{bbg}
+B.~C. Berndt, S. Bhargava and F.~G. Garvan,
+Ramanujan's theories of elliptic functions to alternative bases,
+\emph{Trans. Amer. Math. Soc.} \textbf{347} (1995), 4163--4244. \url{https://doi.org/10.1090/S0002-9947-1995-1311903-0}.
+\bibitem{bb}
+J.~M. Borwein and P.~B. Borwein,
+A cubic counterpart of Jacobi's identity and the AGM,
+\emph{Trans. Amer. Math. Soc.} \textbf{323} (1991), 691--701. \url{https://doi.org/10.1090/S0002-9947-1991-1010408-0}.
+\bibitem{cc}
+H.~H. Chan and S. Cooper, Rational analogues of Ramanujan's series for \(1/\pi\),
+\emph{Math. Proc. Cambridge Philos. Soc.} \textbf{153} (2012), 361--383. \url{https://doi.org/10.1017/S0305004112000254}.
+\bibitem{guillera}
+J. Guillera, New proofs of Borwein-type algorithms for Pi,
+\emph{Integral Transforms Spec. Funct.} \textbf{27} (2016), 775--782. \url{https://doi.org/10.1080/10652469.2016.1200573}.
+\bibitem{han}
+X.-F. Han and C.-P. Chen,
+Asymptotic results of the remainder in a Ramanujan series for \(1/\pi\),
+\emph{Expo. Math.} \textbf{40} (2022), 931--946. \url{https://doi.org/10.1016/j.exmath.2022.09.003}.
+\bibitem{milla22}
+L. Milla, Asymptotic expansions for the truncation error in Ramanujan-type series,
+\emph{Ramanujan J.} \textbf{59} (2022), 729--744. \url{https://doi.org/10.1007/s11139-022-00608-x}.
+\bibitem{milla}
+L. Milla and C.-P. Chen, Asymptotic expansions of truncated hypergeometric series for \(1/\pi\),
+\emph{J. Math. Anal. Appl.} \textbf{541} (2025), article 128672. \url{https://doi.org/10.1016/j.jmaa.2024.128672}.
+\bibitem{dlmf}
+NIST Digital Library of Mathematical Functions, Eqs.
+\href{https://dlmf.nist.gov/15.8.E18}{15.8.18},
+\href{https://dlmf.nist.gov/15.8.E21}{15.8.21},
+\href{https://dlmf.nist.gov/15.8.E33}{15.8.33} and
+\href{https://dlmf.nist.gov/16.12.E2}{16.12.2},
+\url{https://dlmf.nist.gov/}.
+\bibitem{ram}
+S. Ramanujan, Modular equations and approximations to \(\pi\),
+\emph{Quart. J. Math.} \textbf{45} (1914), 350--372. \url{https://ramanujan.sirinudi.org/Volumes/published/ram06.html}.
+\end{thebibliography}
+\end{document}
