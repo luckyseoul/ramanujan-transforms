@@ -1,0 +1,46 @@
+  r=2 C at (1/9,5/18) = 23.65661649308964576296905
+PASS r=2 enclosure
+  r=2 grid min 23.6566164930896 at x=0.111111, w=0.277778
+PASS r=2 grid minimum at (1/9, 5/18)
+  r=3 C at (1/9,5/18) = 1976.307604772334477431815
+PASS r=3 enclosure
+  r=3 grid min 1976.30760477233 at x=0.111111, w=0.277778
+PASS r=3 grid minimum at (1/9, 5/18)
+  r=4 C at (1/9,5/18) = 88.47238594864227517284702
+PASS r=4 enclosure
+  r=4 grid min 88.4723859486423 at x=0.111111, w=0.277778
+PASS r=4 grid minimum at (1/9, 5/18)
+PASS r=2 0 < a0 < b0-0.001 < s* < b0 (s* = 0.029437)
+PASS r=2 sign I on [0,3/100]: certificate holds; degree 6 (claimed 6)
+PASS r=2 sign E on [0,3/100]: certificate holds; degree 8 (claimed 8)
+PASS r=2 sign I(D+ml)-EJ on [0,3/100]: certificate holds; degree 8 (claimed 8)
+PASS r=2 sign 1+Q0 l^2-K on [0,1/80]: certificate holds; degree 9 (claimed 9)
+PASS r=2 sign K-Vb(1+Qb) on [29/1000,3/100]: certificate holds; degree 12 (claimed 12)
+PASS r=2 sign (Ea-Ib)/(PbYb)-I/E+J/(D+m/l) on [1/80,3/100]: certificate holds; degree 18 (claimed 18)
+PASS r=2 sign (Z/(1+hb))' on [0,3/100]: certificate holds; degree 7 (claimed 7)
+PASS r=2 sign Vb' on [0,3/100]: certificate holds; degree 13 (claimed 13)
+PASS r=2 sign -(Vb Qb)'-Vb'/l^2 on [0,3/100]: certificate holds; degree 24 (claimed 24)
+  r=2 degrees [6, 8, 8, 9, 12, 18, 7, 13, 24] vs claimed [6, 8, 8, 9, 12, 18, 7, 13, 24]
+PASS r=3 0 < a0 < b0-0.001 < s* < b0 (s* = 0.013171)
+PASS r=3 sign I on [0,7/500]: certificate holds; degree 14 (claimed 14)
+PASS r=3 sign E on [0,7/500]: certificate holds; degree 18 (claimed 18)
+PASS r=3 sign I(D+ml)-EJ on [0,7/500]: certificate holds; degree 18 (claimed 18)
+PASS r=3 sign 1+Q0 l^2-K on [0,11/1000]: certificate holds; degree 18 (claimed 18)
+PASS r=3 sign K-Vb(1+Qb) on [13/1000,7/500]: certificate holds; degree 25 (claimed 25)
+PASS r=3 sign (Ea-Ib)/(PbYb)-I/E+J/(D+m/l) on [11/1000,7/500]: certificate holds; degree 41 (claimed 41)
+PASS r=3 sign (Z/(1+hb))' on [0,7/500]: certificate holds; degree 13 (claimed 13)
+PASS r=3 sign Vb' on [0,7/500]: certificate holds; degree 32 (claimed 32)
+PASS r=3 sign -(Vb Qb)'-Vb'/l^2 on [0,7/500]: certificate holds; degree 50 (claimed 50)
+  r=3 degrees [14, 18, 18, 18, 25, 41, 13, 32, 50] vs claimed [14, 18, 18, 18, 25, 41, 13, 32, 50]
+PASS r=4 0 < a0 < b0-0.001 < s* < b0 (s* = 0.014938)
+PASS r=4 sign I on [0,3/200]: certificate holds; degree 5 (claimed 5)
+PASS r=4 sign E on [0,3/200]: certificate holds; degree 8 (claimed 8)
+PASS r=4 sign I(D+ml)-EJ on [0,3/200]: certificate holds; degree 8 (claimed 8)
+PASS r=4 sign 1+Q0 l^2-K on [0,1/160]: certificate holds; degree 8 (claimed 8)
+PASS r=4 sign K-Vb(1+Qb) on [7/500,3/200]: certificate holds; degree 10 (claimed 10)
+PASS r=4 sign (Ea-Ib)/(PbYb)-I/E+J/(D+m/l) on [1/160,3/200]: certificate holds; degree 19 (claimed 19)
+PASS r=4 sign (Z/(1+hb))' on [0,3/200]: certificate holds; degree 7 (claimed 7)
+PASS r=4 sign Vb' on [0,3/200]: certificate holds; degree 13 (claimed 13)
+PASS r=4 sign -(Vb Qb)'-Vb'/l^2 on [0,3/200]: certificate holds; degree 24 (claimed 24)
+  r=4 degrees [5, 8, 8, 8, 10, 19, 7, 13, 24] vs claimed [5, 8, 8, 8, 10, 19, 7, 13, 24]
+ALL PASS

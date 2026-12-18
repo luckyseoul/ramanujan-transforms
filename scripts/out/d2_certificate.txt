@@ -1,0 +1,37 @@
+PASS r=2: x(s_b) = 0.113112 > 1/9
+PASS r=2: F is quadratic in w (checked at w=2)
+PASS r=2: A is a polynomial of degree 1 in t (checked at two extra nodes)
+PASS r=2: B is a polynomial of degree 2 in t (checked at two extra nodes)
+PASS r=2: D is a polynomial of degree 4 in t (checked at two extra nodes)
+PASS r=2 row 1 (I, delta, q0-e, limit, F-(h)): 5 functions positive on (0, 3/100]; max degree 16 (paper 16) [0s]
+PASS r=2 row 2 (separation): 2 functions positive on (0, 3/100]; max degree 16 (paper 16) [0s]
+PASS r=2 row 3 (4.3 signs): 7 functions positive on (0, 3/100]; max degree 32 (paper 32) [4s]
+PASS r=2 row 4 (coefficients of A): 2 functions positive on (0, 3/100]; max degree 7 (paper 7) [0s]
+PASS r=2 row 5 (coefficients of B): 3 functions positive on (0, 3/100]; max degree 8 (paper 8) [0s]
+PASS r=2 row 6 (coefficients of D): 5 functions positive on (0, 3/100]; max degree 25 (paper 25) [0s]
+   r=2: 24 functions
+PASS r=3: x(s_b) = 0.117629 > 1/9
+PASS r=3: A is a polynomial of degree 1 in t (checked at two extra nodes)
+PASS r=3: B is a polynomial of degree 2 in t (checked at two extra nodes)
+PASS r=3: D is a polynomial of degree 4 in t (checked at two extra nodes)
+PASS r=3 row 1 (I, delta, q0-e, limit, F-(h)): 5 functions positive on (0, 7/500]; max degree 37 (paper 37) [2s]
+PASS r=3 row 2 (separation): 1 functions positive on (0, 7/500]; max degree 43 (paper 43) [1s]
+PASS r=3 row 3 (4.3 signs): 7 functions positive on (0, 7/500]; max degree 70 (paper 70) [92s]
+PASS r=3 row 4 (coefficients of A): 2 functions positive on (0, 7/500]; max degree 13 (paper 13) [0s]
+PASS r=3 row 5 (coefficients of B): 3 functions positive on (0, 7/500]; max degree 19 (paper 19) [0s]
+PASS r=3 row 6 (coefficients of D): 5 functions positive on (0, 7/500]; max degree 52 (paper 52) [2s]
+   r=3: 23 functions
+PASS r=4: x(s_b) = 0.111536 > 1/9
+PASS r=4: F is quadratic in w (checked at w=2)
+PASS r=4: A is a polynomial of degree 1 in t (checked at two extra nodes)
+PASS r=4: B is a polynomial of degree 2 in t (checked at two extra nodes)
+PASS r=4: D is a polynomial of degree 4 in t (checked at two extra nodes)
+PASS r=4 row 1 (I, delta, q0-e, limit, F-(h)): 5 functions positive on (0, 3/200]; max degree 17 (paper 17) [0s]
+PASS r=4 row 2 (separation): 2 functions positive on (0, 3/200]; max degree 42 (paper 42) [9s]
+PASS r=4 row 3 (4.3 signs): 7 functions positive on (0, 3/200]; max degree 32 (paper 32) [5s]
+PASS r=4 row 4 (coefficients of A): 2 functions positive on (0, 3/200]; max degree 9 (paper 9) [0s]
+PASS r=4 row 5 (coefficients of B): 3 functions positive on (0, 3/200]; max degree 9 (paper 9) [0s]
+PASS r=4 row 6 (coefficients of D): 5 functions positive on (0, 3/200]; max degree 27 (paper 27) [0s]
+   r=4: 24 functions
+PASS total functions 71 (paper 71)
+ALL PASS

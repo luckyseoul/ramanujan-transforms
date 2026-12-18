@@ -1,0 +1,23 @@
+PASS r=2 U = 1 - gamma_r(w) x + O(x^2)
+PASS r=3 U = 1 - gamma_r(w) x + O(x^2)
+PASS r=4 U = 1 - gamma_r(w) x + O(x^2)
+PASS r=2 u1,u2,v1,v2 table (first and second order quotients at x=1e-9)
+PASS r=4 u1,u2,v1,v2 table (first and second order quotients at x=1e-9)
+PASS r=2 D0(0, rho) formula
+  r=2 (rho(x)-rho(0))/x at x=1e-6,1e-7,1e-8: ['-0.02448287168', '-0.02448274151', '-0.0244827285']; claimed -0.02448272705
+PASS r=2 rho_r(x) = rho(0) + slope x
+  r=2 dD0/dx at zero ~ -0.04761693709; claimed -0.04761692783
+PASS r=2 dD0/dx at the zero
+PASS r=2 implicit-function slope matches
+PASS r=2 G01 > G11 below the curve, < above (x=1e-4)
+PASS r=4 D0(0, rho) formula
+  r=4 (rho(x)-rho(0))/x at x=1e-6,1e-7,1e-8: ['-0.02792367854', '-0.02792359344', '-0.02792358493']; claimed -0.02792358398
+PASS r=4 rho_r(x) = rho(0) + slope x
+  r=4 dD0/dx at zero ~ -0.09164664655; claimed -0.09164663462
+PASS r=4 dD0/dx at the zero
+PASS r=4 implicit-function slope matches
+PASS r=4 G01 > G11 below the curve, < above (x=1e-4)
+PASS r=3 G01 < G11 for w in [0, 1e6] at x = 1e-3, 1e-2, 1/30
+  quadratic zero curves at rho(0) = 53/128 ~ 0.414 and 15/64 ~ 0.234, both below the region edge w = x
+PASS G11/A1 = 1 - gamma_r(0) x^2/(2r)^2 + O(x^3)
+ALL PASS

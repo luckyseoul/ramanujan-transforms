@@ -1,0 +1,19 @@
+PASS r=2 X=0.01: grid min at x=0.01, w=0.25671; claimed pair (X, 0.25673546) gives C=26.5592796073 <= grid 26.5592796074
+PASS r=3 X=0.01: grid min at x=0.01, w=0.041042; claimed pair (X, 0.038921745) gives C=2710.74850064 <= grid 2710.7492046
+PASS r=4 X=0.01: grid min at x=0.01, w=0.20896; claimed pair (X, 0.20522178) gives C=103.043899684 <= grid 103.043916556
+PASS r=2 X=0.02: grid min at x=0.02, w=0.32333; claimed pair (X, 0.32333333) gives C=26.1530582946 <= grid 26.1530582946
+PASS r=3 X=0.02: grid min at x=0.02, w=0.080833; claimed pair (X, 0.07761755) gives C=2624.88016747 <= grid 2624.88171206
+PASS r=4 X=0.02: grid min at x=0.02, w=0.30058; claimed pair (X, 0.29791555) gives C=101.214896027 <= grid 101.214906384
+PASS r=2 X=0.05: grid min at x=0.05, w=0.30833; claimed pair (X, 0.30833333) gives C=25.1081843369 <= grid 25.1081843369
+PASS r=3 X=0.05: grid min at x=0.05, w=0.19271; claimed pair (X, 0.192271) gives C=2385.98966994 <= grid 2385.98969487
+PASS r=4 X=0.05: grid min at x=0.05, w=0.30833; claimed pair (X, 0.30833333) gives C=96.2746206986 <= grid 96.2746206986
+PASS r=2 X=0.08: grid min at x=0.08, w=0.29333; claimed pair (X, 0.29333333) gives C=24.2932621696 <= grid 24.2932621696
+PASS r=3 X=0.08: grid min at x=0.08, w=0.29333; claimed pair (X, 0.29333333) gives C=2172.22762493 <= grid 2172.22762493
+PASS r=4 X=0.08: grid min at x=0.08, w=0.29333; claimed pair (X, 0.29333333) gives C=92.0992120058 <= grid 92.0992120058
+PASS r=2 X=0.1111: grid min at x=0.11111, w=0.27778; claimed pair (X, 0.27777778) gives C=23.6566164931 <= grid 23.6566164931
+PASS r=3 X=0.1111: grid min at x=0.11111, w=0.27778; claimed pair (X, 0.27777778) gives C=1976.30760477 <= grid 1976.30760477
+PASS r=4 X=0.1111: grid min at x=0.11111, w=0.27778; claimed pair (X, 0.27777778) gives C=88.4723859486 <= grid 88.4723859486
+PASS r=2: max over 2<=n<400 of n M_n/(M_1 B^(n-1)) = 0.84375 < 1, so H < 1/(1-Z) = 1/l^2
+PASS r=3: max over 2<=n<400 of n M_n/(M_1 B^(n-1)) = 0.833333 < 1, so H < 1/(1-Z) = 1/l^2
+PASS r=4: max over 2<=n<400 of n M_n/(M_1 B^(n-1)) = 0.820313 < 1, so H < 1/(1-Z) = 1/l^2
+FAILS 0

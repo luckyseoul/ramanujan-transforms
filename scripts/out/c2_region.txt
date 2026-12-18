@@ -1,0 +1,22 @@
+r=2: smallest C on grid = 23.656616493090 at x=0.11111, w=0.27778
+r=3: smallest C on grid = 1976.307604772335 at x=0.11111, w=0.27778
+r=4: smallest C on grid = 88.472385948642 at x=0.11111, w=0.27778
+PASS S preserved
+PASS C <= G < B^(m-1)
+PASS equality only at (0,1)
+PASS increasing in k
+PASS increasing in N
+PASS region invariant
+PASS (7) factorization
+PASS (16)
+PASS (13) L bounds
+PASS (13) L ratio
+PASS (14) V bounds
+PASS (14) V^N
+PASS L V < 1
+PASS K < 81/49
+PASS R_mN/R+_N > 1
+PASS (H+_N/H+_N+1)^N
+PASS (15)
+PASS (17) identity
+ALL PASS

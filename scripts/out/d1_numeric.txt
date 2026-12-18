@@ -1,0 +1,42 @@
+PASS r=2: formula (20) matches G_01 from the series (rel err 1.59e-55)
+PASS r=3: formula (20) matches G_01 from the series (rel err 3.76e-51)
+PASS r=4: formula (20) matches G_01 from the series (rel err 1.33e-55)
+PASS r=2 x=0.004: omega 0.15711696187294 is where dC/dw of (20) changes sign (within 1e-20 relative)
+PASS    one sign change of dC/dw on (0, 3 omega] (got 1), C decreasing then increasing
+PASS r=2 x=0.03: omega 0.473392956711889 is where dC/dw of (20) changes sign (within 1e-20 relative)
+PASS    one sign change of dC/dw on (0, 3 omega] (got 1), C decreasing then increasing
+PASS r=2 x=0.1111: omega 1.02983332766351 is where dC/dw of (20) changes sign (within 1e-20 relative)
+PASS    one sign change of dC/dw on (0, 3 omega] (got 1), C decreasing then increasing
+PASS r=3 x=0.004: omega 0.0155953261482895 is where dC/dw of (20) changes sign (within 1e-20 relative)
+PASS    one sign change of dC/dw on (0, 3 omega] (got 1), C decreasing then increasing
+PASS r=3 x=0.03: omega 0.116079696619766 is where dC/dw of (20) changes sign (within 1e-20 relative)
+PASS    one sign change of dC/dw on (0, 3 omega] (got 1), C decreasing then increasing
+PASS r=3 x=0.1111: omega 0.418374305934373 is where dC/dw of (20) changes sign (within 1e-20 relative)
+PASS    one sign change of dC/dw on (0, 3 omega] (got 1), C decreasing then increasing
+PASS r=4 x=0.004: omega 0.12662044347857 is where dC/dw of (20) changes sign (within 1e-20 relative)
+PASS    one sign change of dC/dw on (0, 3 omega] (got 1), C decreasing then increasing
+PASS r=4 x=0.03: omega 0.371785364143513 is where dC/dw of (20) changes sign (within 1e-20 relative)
+PASS    one sign change of dC/dw on (0, 3 omega] (got 1), C decreasing then increasing
+PASS r=4 x=0.1111: omega 0.771976057180758 is where dC/dw of (20) changes sign (within 1e-20 relative)
+PASS    one sign change of dC/dw on (0, 3 omega] (got 1), C decreasing then increasing
+PASS (7) 3x < w3 < 5x < w4 < sqrt(5x(1+x)) < w2 at 306 values of x in (0,1/9]
+PASS r=2: omega strictly increasing on the grid
+PASS r=3: omega strictly increasing on the grid
+PASS r=4: omega strictly increasing on the grid
+PASS r=2: tau = 0.01542138146552668 in (0.015421381465, +1e-12)
+PASS r=2: omega(1/9) = 1.029833327663507 in (1.029833327663, +1e-12)
+PASS    omega_2 crosses W exactly once on the grid
+PASS r=4: tau = 0.02304646535640127 in (0.023046465356, +1e-12)
+PASS r=4: omega(1/9) = 0.7719760571807577 in (0.771976057180, +1e-12)
+PASS    omega_4 crosses W exactly once on the grid
+PASS r=3: tau = 0.07732192294560015 in (0.077321922945, +1e-12)
+PASS r=3: omega(1/9) = 0.4183743059343734 in (0.418374305934, +1e-12)
+PASS    omega_3 crosses W exactly once on the grid
+PASS crossing order 2, 4, 3
+PASS X=1/20: quadratic weights both clipped to W = 37/120
+PASS 0.192270997788 < omega_3(1/20) = 0.1922709977887608 < 0.192270997789
+PASS at X=1/9 all three weights exceed W, so the pair is (1/9, 5/18)
+   r=2: at x=1/9 the n=25 weight is 4.34e-65, so the stated tail bound is far below 1e-12
+   r=3: at x=1/9 the n=25 weight is 1.3e-129, so the stated tail bound is far below 1e-12
+   r=4: at x=1/9 the n=25 weight is 5.83e-80, so the stated tail bound is far below 1e-12
+FAILS 0

@@ -1,0 +1,22 @@
+  r=2: E0,mN/E1,N divided by the predicted asymptotic, N=20,40,80: ['1.0062989', '1.0031204', '1.0015527']
+PASS r=2 Stirling relation (ratio -> 1)
+PASS r=2 G_k,2 approaches A_2^(1/2) from below as k grows
+PASS r=2 Corollary 6 telescoping j=2, N=1
+PASS r=2 Corollary 6 bounds E0,m^2/E2,1 <= base < B^(m^2-1)
+PASS r=2 Corollary 6 telescoping j=2, N=2
+PASS r=2 Corollary 6 bounds E0,m^2/E2,1 <= base < B^(m^2-1)
+  r=3: E0,mN/E1,N divided by the predicted asymptotic, N=20,40,80: ['1.0095752', '1.0047659', '1.0023774']
+PASS r=3 Stirling relation (ratio -> 1)
+PASS r=3 G_k,2 approaches A_2^(1/2) from below as k grows
+PASS r=3 Corollary 6 telescoping j=2, N=1
+PASS r=3 Corollary 6 bounds E0,m^2/E2,1 <= base < B^(m^2-1)
+PASS r=3 Corollary 6 telescoping j=2, N=2
+PASS r=3 Corollary 6 bounds E0,m^2/E2,1 <= base < B^(m^2-1)
+  r=4: E0,mN/E1,N divided by the predicted asymptotic, N=20,40,80: ['1.0048942', '1.002422', '1.0012045']
+PASS r=4 Stirling relation (ratio -> 1)
+PASS r=4 G_k,2 approaches A_2^(1/2) from below as k grows
+PASS r=4 Corollary 6 telescoping j=2, N=1
+PASS r=4 Corollary 6 bounds E0,m^2/E2,1 <= base < B^(m^2-1)
+PASS r=4 Corollary 6 telescoping j=2, N=2
+PASS r=4 Corollary 6 bounds E0,m^2/E2,1 <= base < B^(m^2-1)
+ALL PASS

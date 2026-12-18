@@ -1,0 +1,3 @@
+max residual 1.2e-71
+PASS S_m/b = alpha w + beta and C = V(1+Q/H)
+PASS 1 < H < 1/l^2

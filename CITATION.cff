@@ -1,0 +1,19 @@
+cff-version: 1.2.0
+message: "If you use this note or its scripts, please cite it as below."
+title: "Sharp truncation error bounds for quadratic and cubic transforms of Ramanujan-type series"
+type: article
+authors:
+  - family-names: Perry
+    given-names: Nicholas
+    orcid: "https://orcid.org/0009-0006-4412-4445"
+    affiliation: "Independent researcher, Council Bluffs, Iowa"
+date-released: 2026-12-18
+version: "v6 (unpublished draft preprint)"
+license: CC-BY-4.0
+repository-code: "https://github.com/luckyseoul/ramanujan-transforms"
+keywords:
+  - Ramanujan-type series
+  - quadratic transformation
+  - cubic transformation
+  - truncation error
+  - pi
