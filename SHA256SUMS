@@ -7,7 +7,7 @@
 30c5654f2d3a8309decf477cc7c3781e65912170a061ebb34b72502b9ef1dcd7  ./cutoffs.py
 bd6652126e9bb4433a0895fa6a922c33188ce0e488bbf36768efb89900443876  ./experiments/pi-recovery/pi_comparison.cpp
 e06e74673ad57fcef8de1fcf73ee887c0d38437edf4f01128023ded533aa6775  ./experiments/pi-recovery/pi_recover.cpp
-a31e0d1fd3558319b4640284f833b15f460b118bd72a5c2e72d83265917d7255  ./experiments/pi-recovery/pi_recovery.md
+2f1e9de4c0b741733a834c090377ce899d248c20d04ae8736f0898b78233f6ce  ./experiments/pi-recovery/pi_recovery.md
 811a1eecdc77545d04590e32e90fbe3112f48b165f0ee099f1f28017875fe684  ./extremum.py
 982093513cdd51eab0ab12c4aa04f013b79e582e5327a871e5b7e6c583c9e71b  ./figures/fig1_weights.png
 40d329b028b1b540f6c0fbf516635035bfbc6bbc2673115adb106eab5243ba96  ./figures/formulas.png

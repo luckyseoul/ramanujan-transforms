@@ -38,7 +38,7 @@ Merge the recovered triple with the already computed suffix. Store $N$ and the r
 
 For $d=314000000000000$, take $m=18026095263500$ and $N=22141292175351$. The two errors in the criterion are respectively below $10^{-19}$ and $10^{-33}$. This follows from $d-m\log_{10}C>26.12$ and $N\log_{10}(C/1728)-d>29.98$.
 
-This choice sums **4,115,196,911,850 terms** to reconstruct the old state, or **18.5861%** of the original term count. It also requires the binomial seed, high-precision arithmetic, and access to the digits. Storing $C^m$ alone as a dense binary integer takes about 130.4 TB. The [published digit archive](https://www.storagereview.com/review/after-the-pi-record-serving-a-130-tb-dataset-with-backblaze-b2) would need decoding. This is a size estimate. No record-scale run was performed.
+This choice sums **4,115,196,911,850 terms** to reconstruct the old state, or **18.5861%** of the original term count. It also requires the binomial seed, high-precision arithmetic, and access to the digits. Storing $C^m$ alone as a dense binary integer takes about 130.4 TB. The working set is several times larger: $U$ is about the same size as $C^m$, $M_m<1728^m$ takes up to about 24.2 TB, and the full-precision square root and division need room for their own operands and intermediate products. The [published digit archive](https://www.storagereview.com/review/after-the-pi-record-serving-a-130-tb-dataset-with-backblaze-b2) would need decoding. This is a size estimate. No record-scale run was performed.
 
 ## What the prototype verified
 
