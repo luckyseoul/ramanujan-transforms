@@ -9,6 +9,11 @@ authors:
     affiliation: "Independent researcher, Council Bluffs, Iowa"
 date-released: 2026-12-18
 version: "v7"
+doi: "10.5281/zenodo.25397672"
+identifiers:
+  - type: doi
+    value: "10.5281/zenodo.25397671"
+    description: "Concept DOI (all versions)"
 license: CC-BY-4.0
 repository-code: "https://github.com/luckyseoul/ramanujan-transforms"
 keywords:
