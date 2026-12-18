@@ -5,7 +5,7 @@ from mpmath import mp, mpf
 import matplotlib; matplotlib.use('Agg'); import matplotlib.pyplot as plt
 mp.dps = 1500
 Ns = list(range(1, 31))
-cols = {2: '#006862', 3: '#103449', 4: '#496779'}
+cols = {2: '#103449', 3: '#8A5A00', 4: '#006862'}
 names = {2: 'signature 2 (quadratic, sup 64)', 3: 'signature 3 (cubic, sup 11664)', 4: 'signature 4 (quadratic, sup 256)'}
 plt.figure(figsize=(7, 4.2), dpi=150)
 for r in (2, 3, 4):

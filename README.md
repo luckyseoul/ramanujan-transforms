@@ -8,17 +8,35 @@ Unpublished draft preprint, 18 December 2026 · Nicholas Perry ([ORCID 0009-0006
 
 The series go back to Srinivasa Ramanujan (*Modular equations and approximations to π*, 1914). The quadratic and cubic transformations used here are those of Ramanujan's theories of elliptic functions to alternative bases, proved by Bruce Berndt, S. Bhargava and Frank Garvan (Trans. AMS, 1995); the cubic one is the counterpart of Jacobi's identity found by Jonathan and Peter Borwein (Trans. AMS, 1991). Jesús Guillera showed how iterations of this kind come from weighted hypergeometric identities (Integral Transforms Spec. Funct., 2016). Remainders of Ramanujan-type series were studied by Xue-Feng Han and Chao-Ping Chen (Expo. Math., 2022), by Lorenz Milla (Ramanujan J., 2022) and by Lorenz Milla and Chao-Ping Chen (J. Math. Anal. Appl., 2025), whose Table 1 supplies the twenty-five formulas of §7; the rational series of signature four are also in Heng Huat Chan and Shaun Cooper (Math. Proc. Cambridge Philos. Soc., 2012). This note merely completes the last elements of their work: it compares the error before and after one transformation when the number of terms is divided by the degree of the transformation, and finds the exact worst case for each of the three transformations.
 
+## Key findings
+
+1. **One transformation beats twice the terms by a factor of almost 105 per kept term.** For Ramanujan's 1103 + 26390n series, one quadratic transformation followed by N terms is more accurate than 2N terms of the original series by a factor of at least 104.999999457^N. So 100^N is a valid factor for every N, while 105^N already fails at N = 1. Repeating the transformation compounds this: six transformations and two terms give π to 1,323 digits.
+
+   ![Correct digits of pi from the 1103 series after k transformations](figures/pi_digits.png)
+
+2. **A floor that holds for every admissible start.** Over all starting values 0 < x ≤ 1/9 with weight a/b up to 1/3 − x/2 (and at least x in the two quadratic signatures), the first gain is never below **23.66** (signature 2), **88.47** (signature 4) or **1976.3** (signature 3). All three floors are reached at the same corner, x = 1/9 and a/b = 5/18, and everywhere else in the region the gain is higher.
+
+   ![First gain over the admissible region, relative to the worst case](figures/gain_map.png)
+
+3. **Why the same corner wins.** For each x there is one best weight in each signature, and the three are strictly ordered: 3x < ω₃ < 5x < ω₄ < √(5x(1+x)) < ω₂. They hit the weight limit at τ₂ ≈ 0.0154, τ₄ ≈ 0.0230 and τ₃ ≈ 0.0773, so once x may go past 0.0773 all three minima sit on the limit at the largest x. The proof rests on 71 exact polynomial sign checks.
+
+   ![Minimizing weights against the cutoff](figures/fig1_weights.png)
+
+4. **The gain only grows.** On an explicit region of starting values the gain per kept term increases with both the number of transformations and the number of terms kept. It approaches 64, 256 and 11,664 and never reaches them.
+
+   ![Gain per kept term at the worst starting values](figures/gain_per_term.png)
+
+5. **Twenty-five known formulas fit the picture.** Rows 12–36 of Milla and Chen's Table 1 follow one of three patterns: the gain increases with every transformation, drops once and then increases (the alternating quadratic series), or decreases to 2800 without reaching it (the alternating cubic series). Row 30 (z = 1/2) lies outside the region of the floor above and is handled separately.
+
+   ![The 25 formulas against the bounds](figures/formulas.png)
+
+6. **Checked twice.** The author's `verify.py` reproduces its recorded output exactly, and separate review scripts in `scripts/` rebuild every constant, enclosure and all 71 sign checks independently.
+
 ## The idea in plain words
 
 Many formulas for 1/π are sums whose terms shrink geometrically. A classical identity rewrites such a sum with a much smaller argument, so each term then carries two times (quadratic) or three times (cubic) as many correct digits. A fair question: if you transform once and keep only **half (or a third) as many terms**, how much smaller is the error?
 
 The answer is a number per kept term, called the gain. Transforming more often, or keeping more terms, always makes it larger. It rises toward 64, 11,664 and 256 for the three transformations and never reaches them. The smallest gain over all admissible starting values is about 23.66, 1976.3 and 88.47, and in all three cases the worst starting point is the same pair x = 1/9, a/b = 5/18.
-
-Why the same pair? For a fixed x, each signature has its own best weight a/b, and the three are strictly ordered: the cubic one is smallest and signature 2 is largest. The allowed weights stop at W(x) = 1/3 − x/2. Once x passes about 0.0773, all three best weights lie beyond that limit, so all three minima sit on the limit at the largest allowed x.
-
-![Minimizing weights against the cutoff](figures/fig1_weights.png)
-
-![Gain per kept term at the worst starting values](figures/gain_per_term.png)
 
 ## What was found
 
@@ -41,7 +59,7 @@ Every numbered statement was checked independently with high-precision scripts (
 | `verify.py`, `lemma_checks.py`, `extremum.py`, `cutoffs.py`, `boundary.py`, `intervals.py`, `numerical.py` | the author's computational supplement; `python3 verify.py` runs all of it (see `reviewer-notes.md`) |
 | `series.csv`, `checks.txt`, `requirements.txt` | the regenerated table of §7, the expected output, pinned versions |
 | `ramanujan-transforms-v3.tex`, `weights.pdf`, `plot.py`, `compare.py`, `reviewer-notes.md` | the author's own source, figure and notes |
-| `figures/` | Figure 1 (`fig1_weights.png`, `make_weights_figure.py`), the gain plot (`gain_per_term.png`, `make_figures.py`), page-1 preview |
+| `figures/` | Figure 1 of the note (`fig1_weights.png`, `make_weights_figure.py`); the gain plot (`gain_per_term.png`, `make_figures.py`); `gain_map.png`, `formulas.png` and `pi_digits.png` (`make_more_figures.py`, which also asserts the floor and the table bounds it draws); page-1 preview |
 | `scripts/d1_numeric.py` | Theorem 2: formula (20) against the series, ω_r as the root of (22), (7), monotonicity, τ_r and all §4.6 enclosures |
 | `scripts/d2_certificate.py` | the 71 exact sign certificates of §4.5, row by row with degrees |
 | `scripts/d3_region.py` | (8) by grid search at five cutoffs, and the bound 1 < H < 1/l² used in §4.4 |
