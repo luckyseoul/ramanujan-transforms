@@ -1,0 +1,18 @@
+# Copied by ../run_ab.sh into a Rattle checkout as //ab_pi.
+load("@rules_cc//cc:cc_library.bzl", "cc_library")
+load("//bazel:rules.bzl", "rattle_binary")
+
+# The system's GMP. Install it first, e.g. `apt install libgmp-dev`.
+cc_library(
+    name = "gmp",
+    linkopts = ["-lgmp"],
+)
+
+# The program calls foreign code (GMP), so it is built without proofs.
+rattle_binary(
+    name = "pi_recover_ab",
+    cc_deps = [":gmp"],
+    o3 = True,
+    proved = False,
+    deps = ["//library/std"],
+)

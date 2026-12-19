@@ -56,3 +56,10 @@ baccc35f5deb859e3f6934fe2003e29b23b010f07da50e0f52f6fb60a01a2a29  ./scripts/out/
 6d9ac03f5695594f6576a5dd15d4b3246b95c925a6d9485c3240f9c86276712c  ./series.csv
 ebf4e0f1b899dfdf2e5eea24ed2ce3e817957fd1a122a22cf94f34d062a5d5f4  ./verify.py
 c62d508704c7cb15dda597123a493b7dfe9192796d1efa16c6c3ee38afb8328d  ./weights.pdf
+51fca87230ff1da67e46c99a05456753957c03997e2d047293dec130bd0c5921  ./experiments/rattle-ab/.gitignore
+624fd29f2da93cb82b5b495b720f0d197b30f5e145e2f3cc768e80dbe7727793  ./experiments/rattle-ab/README.md
+4a0f259336327a7ec5676a72732e8a2beaaecae48352f746ae379fb12463cfdd  ./experiments/rattle-ab/ab_cpp.cpp
+648fafb929ec7f3fc64450cf45d1ad789bb23a5040125d006ddc63c73ddfae6b  ./experiments/rattle-ab/build_rattle.sh
+70310512eada0509fd8345a0561d3df6b3a2721a75592d407b82063fb5fe72f9  ./experiments/rattle-ab/rattle/BUILD.bazel
+f4141f5215892a337d19a2301e2f01e2e1f6c512b654e311091b39d42951c915  ./experiments/rattle-ab/rattle/src/main.rs
+9f3565b3811c16a361fb0954e76392787dee91aefaacfc0a9f4959b284b07e48  ./experiments/rattle-ab/run_ab.sh
