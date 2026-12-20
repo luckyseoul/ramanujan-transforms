@@ -1,10 +1,10 @@
 # Sharp truncation error bounds for quadratic and cubic transforms of Ramanujan-type series
 
-Nicholas Perry ([ORCID 0009-0006-4412-4445](https://orcid.org/0009-0006-4412-4445)) · Independent researcher, Council Bluffs, Iowa · 18 December 2026
+Nicholas Perry ([ORCID 0009-0006-4412-4445](https://orcid.org/0009-0006-4412-4445)) · Independent researcher, Council Bluffs, Iowa · 20 December 2026
 
-**Version 7** · [Paper](ramanujan-transforms.pdf) · [LaTeX source](ramanujan-transforms.tex) · [Formula table](series.csv) · [Changes](CHANGES.md)
+**Version 7.1** · [Paper](ramanujan-transforms.pdf) · [LaTeX source](ramanujan-transforms.tex) · [Formula table](series.csv) · [Changes](CHANGES.md)
 
-Preprint, not peer reviewed. DOI [10.5281/zenodo.25397672](https://doi.org/10.5281/zenodo.25397672) (this version; [all versions](https://doi.org/10.5281/zenodo.25397671)).
+Preprint, not peer reviewed. DOI [10.5281/zenodo.25439418](https://doi.org/10.5281/zenodo.25439418) (this version; [all versions](https://doi.org/10.5281/zenodo.25397671)).
 
 **Row 30 now falls under Theorem 1.** The positive region extends through $z=1/2$, the largest positive argument in the table. All eleven positive formulas satisfy the same theorem. Section 4.7 proves the extra step needed for starts beyond $x=1/9$. Section 8 retains the sharper bounds for the smaller region.
 
@@ -68,9 +68,9 @@ Theorem 7 also locates the two transition curves for small weights in the quadra
 
 ![The 25 formulas compared with the bounds](figures/formulas.png)
 
-## Separate experiment after v7
+## Resuming a π calculation from a decimal prefix
 
-**Can a decimal prefix of π be used to resume a calculation?** The [recovery proof and benchmark](experiments/pi-recovery/pi_recovery.md) show how to reconstruct the two exact Chudnovsky ratios needed to append more terms. This experiment is separate from the archived v7 preprint.
+**Can a decimal prefix of π be used to resume a calculation?** The [recovery proof and benchmark](experiments/pi-recovery/pi_recovery.md) show how to reconstruct the two exact Chudnovsky ratios needed to append more terms. Version 7.1 summarizes the method in Section 9 of the paper as a potential way to resume a record calculation.
 
 Starting with one million trusted decimal places, the [C++ prototype](experiments/pi-recovery/pi_recover.cpp) summed 13,108 of the original 70,516 terms and recovered both ratios exactly. Extending to 1.1 million places took 317 ms including recovery, versus 397 ms for a fresh calculation in one local benchmark. The [input generator](experiments/pi-recovery/pi_comparison.cpp) uses an independent Ramanujan iteration. The 314-trillion-place calculation in the note estimates term counts and storage only.
 

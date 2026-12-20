@@ -37,7 +37,7 @@
 \pagestyle{fancy}
 \fancyhf{}
 \fancyhead[L]{\small\sffamily\textcolor{navy}{\textbf{Special functions}\quad Truncation errors of Ramanujan-type series}}
-\fancyhead[R]{\small\sffamily\textcolor{slate}{Research draft\quad 18 December 2026}}
+\fancyhead[R]{\small\sffamily\textcolor{slate}{Research draft\quad 20 December 2026}}
 \fancyfoot[L]{\small\sffamily\textcolor{slate}{Nicholas Perry}}
 \fancyfoot[R]{\small\sffamily\textcolor{navy}{\thepage}}
 \renewcommand{\headrule}{\hbox to\headwidth{\color{pale}\leaders\hrule height 0.4pt\hfill}}
@@ -48,10 +48,10 @@
 \vspace{0.6em}
 Nicholas Perry\qquad\href{https://orcid.org/0009-0006-4412-4445}{ORCID 0009-0006-4412-4445}\hfill Independent researcher, Council Bluffs, Iowa
 
-{\small\sffamily\textcolor{teal}{\textbf{Preprint}}\textcolor{slate}{\quad Version 7, 18 December 2026. Not peer reviewed.}\par}
+{\small\sffamily\textcolor{teal}{\textbf{Preprint}}\textcolor{slate}{\quad Version 7.1, 20 December 2026. Not peer reviewed.}\par}
 \vspace{0.3em}
 
-\lab{Abstract.}We compare reciprocal partial sums of Ramanujan-type series before and after a quadratic or cubic transformation that divides the truncation length by its degree. For $0<z\le1/2$ and explicit weight intervals, the normalized error gain increases strictly in both the transformation count and the retained length. Its supremum in signatures two, three and four is $64$, $11664$ and $256$, respectively. We prove that the three minimizing weights are strictly ordered before imposing a common upper bound and determine exactly when that bound forces the minima to coincide. We also locate transition curves for small weights, prove distinct monotonicity laws for alternating series and classify twenty-five formulas for $1/\pi$. All eleven with positive argument satisfy the same theorem.
+\lab{Abstract.}We compare reciprocal partial sums of Ramanujan-type series before and after a quadratic or cubic transformation that divides the truncation length by its degree. For $0<z\le1/2$ and explicit weight intervals, the normalized error gain increases strictly in both the transformation count and the retained length. Its supremum in signatures two, three and four is $64$, $11664$ and $256$, respectively. We prove that the three minimizing weights are strictly ordered before imposing a common upper bound and determine exactly when that bound forces the minima to coincide. We also locate transition curves for small weights, prove distinct monotonicity laws for alternating series and classify twenty-five formulas for $1/\pi$. All eleven with positive argument satisfy the same theorem. An addendum in version 7.1 describes a potential method for resuming a Chudnovsky calculation of $\pi$ from a trusted decimal prefix.
 
 {\small\color{slate}2020 Mathematics Subject Classification: Primary 33C20, 33C05; Secondary 40A05, 11Y60.\quad Keywords: Ramanujan-type series, quadratic transformation, cubic transformation, truncation error, sharp inequality.\par}
 
@@ -713,11 +713,62 @@ U_n=U_{n-1}z\prod_{p\in\mathcal P}\frac{n-1+p}{n}.
 \]
 For the two small errors use the displayed Ramanujan normalization, the corresponding transformed series with $j=2,1$ respectively, and $4800$ fractional bits. The supplementary table reports the infimum for each of the 25 formulas. In the alternating cubic rows the value is an exact limit, never a finite minimum.
 
+\section{Addendum (version 7.1): resuming a calculation from a decimal prefix}
+
+This section is independent of the results above. It records a potential method for resuming a Chudnovsky calculation of $\pi$ [10] when a trusted decimal prefix survives but the program's checkpoint state does not. The method chooses its own series cutoff. It does not recover the original program's precision, memory layout or checkpoint files, and it assumes the supplied digits are correct.
+
+\head{9.1. Recovery of the exact state.}
+Let $A=13591409$, $B=545140134$, $C=640320^3$ and $K=426880\sqrt{10005}$. Write
+\[
+M_k=\binom{6k}{3k}\binom{3k}{k}\binom{2k}{k},\qquad S_j=\sum_{k=0}^{j}(-1)^kM_k\frac{A+Bk}{C^k},\qquad S_\infty=\frac K\pi.
+\]
+Choose $m<N-1$. Since the $M_k$ are integers, $U=C^mS_m$ is an integer. Compute $M_m$ directly from the three binomial coefficients, and sum only the terms from $m+1$ through $N-1$ by binary splitting to obtain $R=C^m(S_{N-1}-S_m)$. If $a/10^d$ approximates $\pi$ to within $10^{-d}$, put
+\[
+W=C^mK\,\frac{10^d}{a}-R.
+\]
+
+\begin{thmbox}
+\lab{Proposition 11.}\textit{Suppose $a/10^d\ge3$ and $|\pi-a/10^d|\le10^{-d}$. Then $U$ is the integer nearest to $W$ whenever}
+\[
+5\cdot10^6\,C^m10^{-d}+C^m(A+BN)\Bigl(\frac{1728}{C}\Bigr)^{N}<\frac12.
+\]
+\end{thmbox}
+
+\textit{Proof.} Since $C^mK/\pi=U+R+C^m(S_\infty-S_{N-1})$,
+\[
+W-U=C^mK\Bigl(\frac{10^d}{a}-\frac1\pi\Bigr)+C^m(S_\infty-S_{N-1}).
+\]
+The first term has absolute value at most $C^mK10^{-d}/9<5\cdot10^6C^m10^{-d}$. The ratio $M_{k+1}/M_k=24(6k+1)(2k+1)(6k+5)/(k+1)^3$ is below $1728$, so $M_N<1728^N$. Consecutive terms of the series have ratio less than $(1+B/A)1728/C<1$ in absolute value and alternate in sign, so $|S_\infty-S_{N-1}|$ is at most the first omitted term, which is below $(A+BN)(1728/C)^N$. Adding the two bounds gives $|W-U|<1/2$.\qedbox
+
+The first $m+1$ terms then give the restart triple $(M_m,C^m,U)$. Merging it with the suffix by the binary-splitting rule
+\[
+(P_l,Q_l,T_l)\ast(P_r,Q_r,T_r)=(P_lP_r,\ Q_lQ_r,\ T_lQ_r+P_lT_r)
+\]
+yields a triple with $P/Q=M_{N-1}/C^{N-1}$ and $T/Q=S_{N-1}$. Together with $N$ these two exact ratios are everything needed to append a block of terms starting at $N$. Common factors of the three integers have no effect. In an implementation every square root and division is rounded in a known direction, with an explicit allowance for each rounding.
+
+\head{9.2. Scale of a record calculation.}
+For $d=3.14\times10^{14}$ take $m=18026095263500$ and $N=22141292175351$. Since $d-m\log_{10}C>26.12$ and $N\log_{10}(C/1728)-d>29.98$, the two terms in Proposition 11 are below $10^{-19}$ and $10^{-33}$. Recovery sums $4{,}115{,}196{,}911{,}850$ terms, which is $18.586\%$ of $N$. Stored densely in binary, $C^m$ alone takes about $130.4$ TB and $M_m<1728^m$ up to about $24.2$ TB. The working set is several times larger, since $U$ is about the size of $C^m$ and the full-precision square root and division need room for their operands and products. These figures are estimates. No record-scale run has been made, and such a run would need different arithmetic, external storage and its own verification.
+
+\head{9.3. Prototype.}
+Input digits were produced independently by an interval version of the Ramanujan iteration. In every test the recovered ratios matched a full binary split by exact integer cross multiplication, and a separate higher-precision Gauss--Legendre calculation agreed with every extended digit. The million-place state also survived export, reload and extension, with both ratios verified exactly at both lengths.
+\[
+\begin{array}{lrrr}
+\toprule
+\text{Decimal places} & \text{Terms summed} & \text{Direct to target} & \text{Recovery and extension}\\
+\midrule
+10{,}000\to11{,}000 & 133\text{ of }707 & 0.748\text{ ms} & 0.768\text{ ms}\\
+100{,}000\to110{,}000 & 1{,}312\text{ of }7{,}053 & 20.29\text{ ms} & 19.21\text{ ms}\\
+1{,}000{,}000\to1{,}100{,}000 & 13{,}108\text{ of }70{,}516 & 397.36\text{ ms} & 317.31\text{ ms}\\
+\bottomrule
+\end{array}
+\]
+\src{Single-thread medians of nine runs with GMP 6.3.0 on an AMD EPYC 9V74 virtual CPU. Input text was in memory. Timings include decimal parsing for recovery, binary splitting, square roots and the final division, and exclude disk transfer, decimal output and validation. No inference about record-scale running time or priority is intended.}
+
 \head{Computational materials}
-The accompanying archive contains the source, verification scripts and \texttt{series.csv}. Install the dependencies in \texttt{requirements.txt} and run \texttt{python3 verify.py} to reproduce the sign checks, symbolic identities, crossing intervals and error bounds. The command \texttt{python3 row30\_check.py} runs just the enlarged-domain checks, including all eleven positive rows.
+The accompanying archive contains the source, verification scripts and \texttt{series.csv}. Install the dependencies in \texttt{requirements.txt} and run \texttt{python3 verify.py} to reproduce the sign checks, symbolic identities, crossing intervals and error bounds. The command \texttt{python3 row30\_check.py} runs just the enlarged-domain checks, including all eleven positive rows. The C++ programs and reproduction steps for the addendum are in \texttt{experiments/pi-recovery}.
 
 \head{Use of artificial intelligence}
-OpenAI ChatGPT assisted with the results, proofs, literature search, verification code and manuscript. Google Gemini reviewed earlier drafts, identified a missing boundary term and a polynomial coefficient error, and suggested related transformations and examples. Anthropic Claude assisted with manuscript preparation, figures and independent verification scripts.
+OpenAI ChatGPT assisted with the results, proofs, literature search, verification code and manuscript. Google Gemini reviewed earlier drafts, identified a missing boundary term and a polynomial coefficient error, and suggested related transformations and examples. Anthropic Claude assisted with manuscript preparation, figures, independent verification scripts and the version 7.1 addendum.
 
 \head{References}
 {\small
@@ -731,5 +782,6 @@ OpenAI ChatGPT assisted with the results, proofs, literature search, verificatio
 \item[{[7]}] L. Milla and C.-P. Chen, Asymptotic expansions of truncated hypergeometric series for $1/\pi$, \textit{J. Math. Anal. Appl.} \textbf{541} (2025), article 128672. \url{https://doi.org/10.1016/j.jmaa.2024.128672}.
 \item[{[8]}] NIST Digital Library of Mathematical Functions, Eqs. 15.8.18, 15.8.21, 15.8.33 and 16.12.2, \url{https://dlmf.nist.gov/}.
 \item[{[9]}] S. Ramanujan, Modular equations and approximations to $\pi$, \textit{Quart. J. Math.} \textbf{45} (1914), 350--372. \url{https://ramanujan.sirinudi.org/Volumes/published/ram06.html}.
+\item[{[10]}] D. V. Chudnovsky and G. V. Chudnovsky, Approximations and complex multiplication according to Ramanujan, in \textit{Ramanujan Revisited} (Urbana-Champaign, 1987), Academic Press, Boston, 1988, 375--472.
 \end{enumerate}}
 \end{document}

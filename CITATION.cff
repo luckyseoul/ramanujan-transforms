@@ -7,9 +7,9 @@ authors:
     given-names: Nicholas
     orcid: "https://orcid.org/0009-0006-4412-4445"
     affiliation: "Independent researcher, Council Bluffs, Iowa"
-date-released: 2026-12-18
-version: "v7"
-doi: "10.5281/zenodo.25397672"
+date-released: 2026-12-20
+version: "v7.1"
+doi: "10.5281/zenodo.25439418"
 identifiers:
   - type: doi
     value: "10.5281/zenodo.25397671"

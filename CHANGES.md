@@ -1,6 +1,9 @@
 # Changes
 
-## After v7
+## v7.1 (20 December 2026)
+
+- **Addendum.** New Section 9 summarizes the recovery method below as a potential way to resume a Chudnovsky calculation of π from a trusted decimal prefix: Proposition 11 (the rounding criterion, with proof), the 314-trillion-place term counts and storage estimates, and the prototype benchmark. The abstract, computational materials, AI statement and references (new [10], Chudnovsky and Chudnovsky 1988) mention it. Sections 1–8 are unchanged.
+- **Links.** README, CITATION.cff and the recovery note now point to the v7.1 DOI.
 
 - Added a [standalone experiment](experiments/pi-recovery/pi_recovery.md) on recovering a Chudnovsky calculation from trusted decimal digits of π. It includes the rounding proof, a certified input generator, C++ benchmarks, and checks of the exported state before and after extension. The archived paper and its verification suite are unchanged.
 
