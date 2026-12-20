@@ -63,3 +63,12 @@ c62d508704c7cb15dda597123a493b7dfe9192796d1efa16c6c3ee38afb8328d  ./weights.pdf
 70310512eada0509fd8345a0561d3df6b3a2721a75592d407b82063fb5fe72f9  ./experiments/rattle-ab/rattle/BUILD.bazel
 f4141f5215892a337d19a2301e2f01e2e1f6c512b654e311091b39d42951c915  ./experiments/rattle-ab/rattle/src/main.rs
 9f3565b3811c16a361fb0954e76392787dee91aefaacfc0a9f4959b284b07e48  ./experiments/rattle-ab/run_ab.sh
+a3dd9b3b91ba9f3ad1f3841e8262ed57e2357f917549e634fe522000ece7ad95  ./experiments/rattle-proofs/Bounds.antt
+0ba902c0a38afef4135fff6c08d7e582824cca872af7e3be46fd01e510a095da  ./experiments/rattle-proofs/Chain.antt
+dfadb0b4b07ad65d2cbcd6c4d5c513b3c622dbd949377abfadfaaee4de43c0fb  ./experiments/rattle-proofs/Final.antt
+0ab8b337e698297b256487df262a92faeaf431fe46fcb0e41d7d88a07eed8fe9  ./experiments/rattle-proofs/Lib.antt
+5061bf5d04c195edd83560e7f4d7c5fa5d86c9e32f466e3e234abc9fa6424fa7  ./experiments/rattle-proofs/README.md
+ccc490f18f5f05bd091a8c1dc4e54d05fc0e921b788d5e3e3220432fbacd0087  ./experiments/rattle-proofs/Rounding.antt
+5dcc38ec3a59a16db079632196682d776c5eee72d6d5b9d757120c2f81a0694f  ./experiments/rattle-proofs/check-log.txt
+8fb098e1b90dcb2060bab98dfc14db0e4cb18122d1391d01b5e0376a0ed58a6f  ./experiments/rattle-proofs/check.sh
+1c4d899eb7bb70a3c78575ac5ebced1e9494aeaf5131472f21b1d1ddecacf374  ./experiments/rattle-proofs/gen_chain.py

@@ -1,0 +1,13 @@
+-- The last step of recover() in pi_recover.cpp: U = (estimate + G/2) / G with G = 4096.
+-- The code's error budget puts estimate within 5 of G·U (3 from the two floors and the digits, 1 from the
+-- floor of G·T/q, 1 from the series tail). Then the rounding returns U. In the code all three numbers are
+-- positive, so C++'s truncating division of mpz_class agrees with this floor division.
+from Prim.Native.Nat use ℕ, ◌+◌, ◌*◌, ◌/◌, ◌<◌
+from std.Path use ◌≡◌
+
+pub rounding : (est U : ℕ) → 4096 * U < est + 5 → est < 4096 * U + 5 → (est + 2048) / 4096 ≡ U
+rounding est U h1 h2 = omega
+
+-- The same holds for any error below half the grid, which is why G = 4096 leaves room to spare.
+pub rounding-half : (est U : ℕ) → 4096 * U < est + 2048 → est < 4096 * U + 2048 → (est + 2048) / 4096 ≡ U
+rounding-half est U h1 h2 = omega

@@ -1,0 +1,80 @@
+-- Bounds that multiply: the generic lemmas behind Chain.antt and Final.antt.
+-- Cb, Kb and Ten are shut definitions, so a power such as Cb ^ 18026095263500 stays a symbol and is never computed.
+from Prim.Native.Nat use ℕ, zero, ◌+◌, ◌*◌, ◌^◌, ◌≤◌, ◌<◌
+from native.Nat use pow-add, mul-le-mul, mul-le-mul_left, mul-le-mul_right, one-le-pow, one-le-mul
+from std.Path use ap, ◌≡◌
+
+-- C = 640320^3, the Chudnovsky constant.
+pub Cb : ℕ
+Cb = 262537412640768000
+
+pub Kb : ℕ
+Kb = 1728
+
+pub Ten : ℕ
+Ten = 10
+
+pub cb-pos : zero < Cb
+unfolding Cb
+cb-pos = omega
+
+pub ten19 : 4 ≤ Ten ^ 19
+unfolding Ten
+ten19 = omega
+
+pub ten33 : 4 ≤ Ten ^ 33
+unfolding Ten
+ten33 = omega
+
+-- Multiplying two upper bounds x^k ≤ M·10^e and x^j ≤ N·10^f, then rounding the mantissa M·N up.
+pub up_step : (x k j M N e f M' s : ℕ) → x ^ k ≤ M * Ten ^ e → x ^ j ≤ N * Ten ^ f
+    → M * N ≤ M' * 10 ^ s → x ^ (k + j) ≤ M' * Ten ^ (e + f + s)
+unfolding Ten
+up_step x k j M N e f M' s h1 h2 h3 =
+  omega (pow-add x k j, mul-le-mul h1 h2, mul-le-mul_right (Ten ^ e * Ten ^ f) h3,
+         pow-add Ten (e + f) s, pow-add Ten e f)
+
+-- The same for lower bounds, rounding the mantissa down.
+pub lo_step : (x k j M N e f M' s : ℕ) → M * Ten ^ e ≤ x ^ k → N * Ten ^ f ≤ x ^ j
+    → M' * 10 ^ s ≤ M * N → M' * Ten ^ (e + f + s) ≤ x ^ (k + j)
+unfolding Ten
+lo_step x k j M N e f M' s h1 h2 h3 =
+  omega (pow-add x k j, mul-le-mul h1 h2, mul-le-mul_right (Ten ^ e * Ten ^ f) h3,
+         pow-add Ten (e + f) s, pow-add Ten e f)
+
+-- From y ≤ M·10^e and a·M < 10^r: a·y·10^g < 10^(e+g+r).
+pub fin1 : (y M e a r g D : ℕ) → y ≤ M * Ten ^ e → a * M < 10 ^ r → D ≡ e + g + r
+    → a * y * Ten ^ g < Ten ^ D
+unfolding Ten
+fin1 y M e a r g D h1 h2 hD =
+  omega (mul-le-mul_right (Ten ^ g) (mul-le-mul_left a h1),
+         mul-le-mul_right (Ten ^ e * Ten ^ g) h2,
+         one-le-mul (one-le-pow e Ten omega) (one-le-pow g Ten omega),
+         ap (λ t. Ten ^ t) hD, pow-add Ten (e + g) r, pow-add Ten e g)
+
+-- From y ≤ M·10^e, L·10^f ≤ z and a·M < L·10^r: a·y·10^g < z when f = e+g+r.
+pub fin2 : (y z M L e f a r g : ℕ) → y ≤ M * Ten ^ e → L * Ten ^ f ≤ z → a * M < L * 10 ^ r
+    → f ≡ e + g + r → a * y * Ten ^ g < z
+unfolding Ten
+fin2 y z M L e f a r g h1 h2 h3 hf =
+  omega (mul-le-mul_right (Ten ^ g) (mul-le-mul_left a h1),
+         mul-le-mul_right (Ten ^ e * Ten ^ g) h3,
+         one-le-mul (one-le-pow e Ten omega) (one-le-pow g Ten omega),
+         ap (λ t. L * Ten ^ t) hf, pow-add Ten (e + g) r, pow-add Ten e g)
+
+-- The first links of each chain.
+pub cb1-up : Cb ^ 1 ≤ 262537412640768000 * Ten ^ 0
+unfolding Cb Ten
+cb1-up = omega
+
+pub cb1-lo : 262537412640768000 * Ten ^ 0 ≤ Cb ^ 1
+unfolding Cb Ten
+cb1-lo = omega
+
+pub kb1-up : Kb ^ 1 ≤ 1728 * Ten ^ 0
+unfolding Kb Ten
+kb1-up = omega
+
+pub ten-pos : zero < Ten
+unfolding Ten
+ten-pos = omega

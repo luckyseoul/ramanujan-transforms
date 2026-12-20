@@ -1,0 +1,27 @@
+AnTT from github.com/anthropics/rattle at 3237c1496bb7566637d2bacf51c67d8c984d4e56
+
+$ antt check . --no-cache
+./antt-project.json: library `std`: 85 module(s), 2178 declaration(s) admitted, 0 not; native code enabled (nat: "native-extensions" in the project file): it answered in none of the checks by which this session admitted an item of this library or of what it reaches
+./antt-project.json: library `native`: 36 module(s), 1423 declaration(s) admitted, 0 not, with 51 module(s) of its dependencies (51 elaborated); native code enabled (nat: "native-extensions" in the project file): it answered in the checks of 1900 kernel item(s) of this library or of what it reaches
+./Bounds.antt: 14 declaration(s) admitted, 0 rejected, 0 with holes
+./Chain.antt: 194 declaration(s) admitted, 0 rejected, 0 with holes
+./Final.antt: 3 declaration(s) admitted, 0 rejected, 0 with holes
+./Lib.antt: 0 declaration(s) admitted, 0 rejected, 0 with holes
+./Rounding.antt: 2 declaration(s) admitted, 0 rejected, 0 with holes
+./antt-project.json: library `recovery`: 5 module(s), 213 declaration(s) admitted, 0 not, with 17 module(s) of its dependencies (17 elaborated); native code enabled (nat: "native-extensions" in the project file): it answered in the checks of 880 kernel item(s) of this library or of what it reaches
+./antt-project.json: 3 libraries checked together: 126 module(s), 3814 declaration(s) admitted, 0 not, in 1.36 s
+exit 0
+
+$ antt-core --kernel proved --allow-native-ext nat --show (each theorem) CACHE
+checked: 11444 items
+"recovery.Final.criterion" : "Prim.Native.Nat.◌<◌" ("Prim.Native.Nat.◌*◌" (\nat 2) ("Prim.Native.Nat.◌+◌" ("Prim.Native.Nat.◌*◌" ("Prim.Native.Nat.◌*◌" (\nat 5000000) ("Prim.Native.Nat.◌^◌" "recovery.Bounds.Cb" (\nat 18026095263500))) ("Prim.Native.Nat.◌^◌" "recovery.Bounds.Cb" (\nat 22141292175351))) ("Prim.Native.Nat.◌*◌" ("Prim.Native.Nat.◌*◌" ("Prim.Native.Nat.◌*◌" ("Prim.Native.Nat.◌^◌" "recovery.Bounds.Cb" (\nat 18026095263500)) (\nat 12070106983404009228443)) ("Prim.Native.Nat.◌^◌" "recovery.Bounds.Kb" (\nat 22141292175351))) ("Prim.Native.Nat.◌^◌" "recovery.Bounds.Ten" (\nat 314000000000000))))) ("Prim.Native.Nat.◌*◌" ("Prim.Native.Nat.◌^◌" "recovery.Bounds.Cb" (\nat 22141292175351)) ("Prim.Native.Nat.◌^◌" "recovery.Bounds.Ten" (\nat 314000000000000)))
+-- it rests on 1890 other items; items that took an answer from native code: 500; axioms: none
+"recovery.Final.first-term" : "Prim.Native.Nat.◌<◌" ("Prim.Native.Nat.◌*◌" ("Prim.Native.Nat.◌*◌" (\nat 5000000) ("Prim.Native.Nat.◌^◌" "recovery.Bounds.Cb" (\nat 18026095263500))) ("Prim.Native.Nat.◌^◌" "recovery.Bounds.Ten" (\nat 19))) ("Prim.Native.Nat.◌^◌" "recovery.Bounds.Ten" (\nat 314000000000000))
+-- it rests on 1452 other items; items that took an answer from native code: 208; axioms: none
+"recovery.Final.second-term" : "Prim.Native.Nat.◌<◌" ("Prim.Native.Nat.◌*◌" ("Prim.Native.Nat.◌*◌" ("Prim.Native.Nat.◌*◌" ("Prim.Native.Nat.◌^◌" "recovery.Bounds.Cb" (\nat 18026095263500)) (\nat 12070106983404009228443)) ("Prim.Native.Nat.◌^◌" "recovery.Bounds.Kb" (\nat 22141292175351))) ("Prim.Native.Nat.◌^◌" "recovery.Bounds.Ten" (\nat 33))) ("Prim.Native.Nat.◌^◌" "recovery.Bounds.Cb" (\nat 22141292175351))
+-- it rests on 1689 other items; items that took an answer from native code: 366; axioms: none
+"recovery.Rounding.rounding" : (est : "Prim.Native.Nat.ℕ") → (U : "Prim.Native.Nat.ℕ") → "Prim.Native.Nat.◌<◌" ("Prim.Native.Nat.◌*◌" (\nat 4096) U) ("Prim.Native.Nat.◌+◌" est (\nat 5)) → "Prim.Native.Nat.◌<◌" est ("Prim.Native.Nat.◌+◌" ("Prim.Native.Nat.◌*◌" (\nat 4096) U) (\nat 5)) → "std.Path.◌≡◌" {0} "Prim.Native.Nat.ℕ" ("Prim.Native.Nat.◌/◌" ("Prim.Native.Nat.◌+◌" est (\nat 2048)) (\nat 4096)) U
+-- it rests on 157 other items; items that took an answer from native code: 2; axioms: none
+"recovery.Rounding.rounding-half" : (est : "Prim.Native.Nat.ℕ") → (U : "Prim.Native.Nat.ℕ") → "Prim.Native.Nat.◌<◌" ("Prim.Native.Nat.◌*◌" (\nat 4096) U) ("Prim.Native.Nat.◌+◌" est (\nat 2048)) → "Prim.Native.Nat.◌<◌" est ("Prim.Native.Nat.◌+◌" ("Prim.Native.Nat.◌*◌" (\nat 4096) U) (\nat 2048)) → "std.Path.◌≡◌" {0} "Prim.Native.Nat.ℕ" ("Prim.Native.Nat.◌/◌" ("Prim.Native.Nat.◌+◌" est (\nat 2048)) (\nat 4096)) U
+-- it rests on 157 other items; items that took an answer from native code: 2; axioms: none
+passed

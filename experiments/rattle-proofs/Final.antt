@@ -1,0 +1,42 @@
+-- The recovery criterion of experiments/pi-recovery/pi_recovery.md at its 314-trillion-place parameters:
+--   d = 314000000000000 decimal places, m = 18026095263500, N = 22141292175351,
+--   C = 640320^3, A = 13591409, B = 545140134, A + B·N = 12070106983404009228443.
+-- The criterion 5·10^6·C^m·10^(-d) + C^m·(A + B·N)·(1728/C)^N < 1/2, multiplied through by 2·C^N·10^d, is `criterion`.
+-- `first-term` and `second-term` are the two bounds that pi_recovery.md states: below 10^(-19) and below 10^(-33).
+from Prim.Native.Nat use ◌+◌, ◌*◌, ◌^◌, ◌<◌
+from native.Nat use pow-add, mul-le-mul_left, one-le-pow
+from native.Bridge use IsLe, le_by_compare
+from std.Path use refl
+from recovery.Bounds use Ten, Cb, Kb, cb-pos, ten-pos, ten19, ten33, fin1, fin2
+from recovery.Chain use um_a44, lt_a41, uk_a44
+
+-- 5·10^6·C^m·10^(-d) < 10^(-19).
+pub first-term : 5000000 * Cb ^ 18026095263500 * Ten ^ 19 < Ten ^ 314000000000000
+unfolding IsLe
+first-term =
+  fin1 (Cb ^ 18026095263500) 75783445161850729938486900522514952674551959945446 313999999999924
+       5000000 57 19 314000000000000 um_a44 (le_by_compare _ _ tt) refl
+
+-- C^m·(A + B·N)·(1728/C)^N < 10^(-33).
+pub second-term : Cb ^ 18026095263500 * 12070106983404009228443 * Kb ^ 22141292175351 * Ten ^ 33
+    < Cb ^ 22141292175351
+unfolding IsLe
+second-term =
+  let h = fin2 (Kb ^ 22141292175351) (Cb ^ 4115196911851)
+               28423545644686479348403115360195654184617295905803
+               35888123338616891808117083245404072067086933851185
+               71683401836650 71683401836706 12070106983404009228443 23 33
+               uk_a44 lt_a41 (le_by_compare _ _ tt) refl in
+  omega (mul-le-mul_left (Cb ^ 18026095263500) h, pow-add Cb 18026095263500 4115196911851,
+         one-le-pow 18026095263500 Cb cb-pos)
+
+-- The recovery criterion itself, in integers.
+pub criterion : 2 * (5000000 * Cb ^ 18026095263500 * Cb ^ 22141292175351
+                     + Cb ^ 18026095263500 * 12070106983404009228443 * Kb ^ 22141292175351 * Ten ^ 314000000000000)
+    < Cb ^ 22141292175351 * Ten ^ 314000000000000
+criterion =
+  omega (mul-le-mul_left (Cb ^ 22141292175351) first-term,
+         mul-le-mul_left (5000000 * Cb ^ 18026095263500 * Cb ^ 22141292175351) ten19,
+         mul-le-mul_left (Ten ^ 314000000000000) second-term,
+         mul-le-mul_left (Cb ^ 18026095263500 * 12070106983404009228443 * Kb ^ 22141292175351 * Ten ^ 314000000000000) ten33,
+         one-le-pow 22141292175351 Cb cb-pos, one-le-pow 314000000000000 Ten ten-pos)
