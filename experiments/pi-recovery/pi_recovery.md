@@ -1,6 +1,6 @@
 # Recovering a Chudnovsky partial sum from decimal digits of π
 
-A trusted decimal prefix and a calculation of the final part of the corresponding series determine an **exact, reusable rational state**. The construction chooses its own series cutoff. It does not identify the original program's precision, memory layout or checkpoint files. Section 9 of the [v7.1 preprint](https://doi.org/10.5281/zenodo.25439418) summarizes this experiment.
+A trusted decimal prefix and a calculation of the final part of the corresponding series determine an **exact, reusable rational state**. The construction chooses its own series cutoff. It does not identify the original program's precision, memory layout or checkpoint files. Section 9 of the [preprint (v7.1)](https://doi.org/10.5281/zenodo.25397671) summarizes this experiment.
 
 ## Why recovery is possible
 
