@@ -72,3 +72,9 @@ ccc490f18f5f05bd091a8c1dc4e54d05fc0e921b788d5e3e3220432fbacd0087  ./experiments/
 5dcc38ec3a59a16db079632196682d776c5eee72d6d5b9d757120c2f81a0694f  ./experiments/rattle-proofs/check-log.txt
 8fb098e1b90dcb2060bab98dfc14db0e4cb18122d1391d01b5e0376a0ed58a6f  ./experiments/rattle-proofs/check.sh
 1c4d899eb7bb70a3c78575ac5ebced1e9494aeaf5131472f21b1d1ddecacf374  ./experiments/rattle-proofs/gen_chain.py
+355c6095cf9c4424b29e8fcbabd822936202661317c3756907539746b7635174  ./experiments/pi-recovery/tpu/README.md
+c997e851ca72067379ee833db46b1ea6def8e18a0918dea1217ab1a4eca35a44  ./experiments/pi-recovery/tpu/build_notebook.py
+4a03d964c8635517917e4d68b3ab935267d63a48dfad97e74b7e198d22344554  ./experiments/pi-recovery/tpu/pi_recover_tpu.py
+783c711e8cd5cc1cc7b58f1435a59ef835ba7f5f41838f7fb1494fa9b55c1586  ./experiments/pi-recovery/tpu/pi_recovery_tpu.ipynb
+28804f86fec70fd94ae6725185148da9ff87c496989f8097825119c151b71ab8  ./experiments/pi-recovery/tpu/ref_digits.cpp
+966885885e71534e162a746b8e3210b8c852e3b5926dab9a01d8bcf479e1e1f1  ./experiments/pi-recovery/tpu/tpu_bignum.py
